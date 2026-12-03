@@ -31,7 +31,7 @@ let globalFilters = {company:'All companies', theme:'All themes', dataset:'All d
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
 function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function credentialLogin(){if($('email').value.trim()==='demo@evalueserve.com'&&$('password').value==='MedTech360')goRoleSelection();else showToast('Use the prototype credentials shown below the form.')}
+function credentialLogin(){if($('email').value.trim()==='workspace@evalueserve.com'&&$('password').value==='MedTech360')goRoleSelection();else showToast('Use the sample credentials shown below the form.')}
 function hideOnboarding(){['roleScreen','domainScreen','accessScreen'].forEach(id=>{if($(id))$(id).classList.add('hidden')})}
 function goRoleSelection(){hideOnboarding();$('loginScreen').classList.add('hidden');$('roleScreen').classList.remove('hidden')}
 function chooseBusinessRole(role){currentBusinessRole=role;localStorage.setItem('medtech360HubBusinessRole',role);$('roleScreen').classList.add('hidden');$('domainScreen').classList.remove('hidden');renderDomainSelectors()}
@@ -44,11 +44,10 @@ function logout(){localStorage.removeItem('medtech360HubRole');localStorage.remo
 
 function enrichment(){return (window.DOMAIN_ENRICHMENT&&DOMAIN_ENRICHMENT[currentDomain])||{}}
 function renderDomainSelectors(){
-  const names=Object.keys(DOMAIN_DATA); const opts=names.map(n=>'<option '+(n===currentDomain?'selected':'')+'>'+esc(n)+'</option>').join('');
-  $('roleDomainSelect').innerHTML=opts;
-  $('domainGrid').innerHTML=names.map(n=>{const d=DOMAIN_DATA[n];return '<button class="domain-card '+(n===currentDomain?'selected':'')+'" onclick="selectDomain(\''+n.replace(/'/g,"\\'")+'\')"><span class="dc-icon">'+d.icon+'</span><strong>'+esc(n)+'</strong><span>'+esc(d.opportunities.slice(0,2).join(' • '))+'</span></button>'}).join('');
+ const root=$('domainGrid');root.replaceChildren();
+ Object.keys(DOMAIN_DATA).forEach((n,i)=>{const d=DOMAIN_DATA[n],btn=document.createElement('button');btn.type='button';btn.className='domain-card '+(n===currentDomain?'selected':'');btn.dataset.domain=n;btn.setAttribute('aria-pressed',String(n===currentDomain));const icon=document.createElement('span');icon.className='dc-icon';icon.textContent=['✳','◉','◉','◇','✚','⌬'][i];if(window.hubDomainIcon)icon.innerHTML=window.hubDomainIcon(n);const title=document.createElement('strong');title.textContent=n;const text=document.createElement('span');text.textContent=d.opportunities.slice(0,2).join(' • ');btn.append(icon,title,text);btn.onclick=()=>selectDomain(n);root.append(btn)});
 }
-function selectDomain(name){currentDomain=name;$('roleDomainSelect').value=name;renderDomainSelectors()}
+function selectDomain(name){if(!DOMAIN_DATA[name])return;currentDomain=name;renderDomainSelectors();const selected=Array.from($('domainGrid').children).find(b=>b.dataset.domain===name);if(selected)selected.focus({preventScroll:true})}
 function initializeApp(){
   const roleCfg=BUSINESS_ROLES[currentBusinessRole]||BUSINESS_ROLES["Executive Leadership Team"];
   if($('sideBusinessRole'))$('sideBusinessRole').textContent=roleCfg.short;
@@ -57,8 +56,8 @@ function initializeApp(){
   $('sideDomain').textContent=currentDomain;
   $('avatarLabel').textContent=currentRole==='Hub Owner'?'HO':currentRole==='Contributor'?'CO':'VI';
   const opts=Object.keys(DOMAIN_DATA).map(n=>'<option '+(n===currentDomain?'selected':'')+'>'+esc(n)+'</option>').join('');$('topDomainSelect').innerHTML=opts;
-  $('ciSubmenu').innerHTML=CI_SUBSEGMENTS.map(x=>'<button class="subnav-btn '+(roleCfg.ci.includes(x.id)?'role-priority':'')+'" data-route="ci/'+x.id+'" onclick="navigate(\'ci\',\''+x.id+'\')">'+esc(x.title)+(roleCfg.ci.includes(x.id)?'<span>Priority</span>':'')+'</button>').join('');
-  $('pmrSubmenu').innerHTML=PMR_SUBSEGMENTS.map(x=>'<button class="subnav-btn '+(roleCfg.pmr.includes(x.id)?'role-priority':'')+'" data-route="pmr/'+x.id+'" onclick="navigate(\'pmr\',\''+x.id+'\')">'+esc(x.title)+(roleCfg.pmr.includes(x.id)?'<span>Priority</span>':'')+'</button>').join('');
+  $('ciSubmenu').innerHTML=CI_SUBSEGMENTS.map(x=>'<button class="subnav-btn" data-route="ci/'+x.id+'" onclick="navigate(\'ci\',\''+x.id+'\')">'+esc(x.title)+'</button>').join('');
+  $('pmrSubmenu').innerHTML=PMR_SUBSEGMENTS.map(x=>'<button class="subnav-btn" data-route="pmr/'+x.id+'" onclick="navigate(\'pmr\',\''+x.id+'\')">'+esc(x.title)+'</button>').join('');
   applyAccessMode();
   refreshGlobalFilters();
 }
@@ -169,15 +168,9 @@ function renderCurrentPage(){
   else if(currentPage.type==='repository')renderKnowledgeRepository();
   else if(!currentPage.id)renderSegmentOverview(currentPage.type);
   else renderSubsegment(currentPage.type,currentPage.id);
-  if(currentPage.type==='executive'||currentPage.type==='industry'||(!currentPage.id&&['ci','pmr'].includes(currentPage.type))){
-    const page=$('pageContent'); const brief=medtechRefreshBrief();
-    if(page&&brief&&!page.querySelector('.medtech-refresh-brief')){
-      if(page.firstElementChild)page.firstElementChild.insertAdjacentHTML('afterend',brief);else page.insertAdjacentHTML('afterbegin',brief);
-    }
-  }
 }
 
-function lineChart(values,labels){const W=560,H=210,p=28,max=Math.max(...values)+5,min=Math.min(...values)-5;const pts=values.map((v,i)=>{const x=p+i*(W-p*2)/(values.length-1),y=H-p-(v-min)*(H-p*2)/(max-min);return [x,y]}),poly=pts.map(a=>a.join(',')).join(' ');return '<svg viewBox="0 0 '+W+' '+H+'" aria-label="Indexed trend chart"><g stroke="#eee8ef" stroke-width="1">'+[0,1,2,3].map(i=>'<line x1="'+p+'" y1="'+(40+i*40)+'" x2="'+(W-p)+'" y2="'+(40+i*40)+'"/>').join('')+'</g><polyline fill="none" stroke="#4a2351" stroke-width="4" points="'+poly+'"/><polyline fill="none" stroke="#e8005a" stroke-width="9" opacity=".08" points="'+poly+'"/>'+pts.map((a,i)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="#e8005a"/><text x="'+a[0]+'" y="'+(H-7)+'" text-anchor="middle" font-size="13" fill="#756d79">'+labels[i]+'</text><text x="'+a[0]+'" y="'+(a[1]-10)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#4a2351">'+values[i]+'</text>').join('')+'</svg>'}
+function lineChart(values,labels){const W=560,H=210,p=28,max=Math.max(...values)+5,min=Math.min(...values)-5;const pts=values.map((v,i)=>{const x=p+i*(W-p*2)/(values.length-1),y=H-p-(v-min)*(H-p*2)/(max-min);return [x,y]}),poly=pts.map(a=>a.join(',')).join(' ');return '<svg viewBox="0 0 '+W+' '+H+'" aria-label="Indexed trend chart"><g stroke="#edf4f7" stroke-width="1">'+[0,1,2,3].map(i=>'<line x1="'+p+'" y1="'+(40+i*40)+'" x2="'+(W-p)+'" y2="'+(40+i*40)+'"/>').join('')+'</g><polyline fill="none" stroke="#122c43" stroke-width="4" points="'+poly+'"/><polyline fill="none" stroke="#006e70" stroke-width="9" opacity=".08" points="'+poly+'"/>'+pts.map((a,i)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" fill="#006e70"/><text x="'+a[0]+'" y="'+(H-7)+'" text-anchor="middle" font-size="13" fill="#467f9e">'+labels[i]+'</text><text x="'+a[0]+'" y="'+(a[1]-10)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#122c43">'+values[i]+'</text>').join('')+'</svg>'}
 function marketBarChart(m){
   if(!m)return '';
   const max=Math.max(m.current,m.forecast),w1=Math.max(8,Math.round(m.current/max*100)),w2=100;

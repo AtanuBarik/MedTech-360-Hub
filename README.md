@@ -14,3 +14,10 @@ Open the published [Hub](https://atanubarik.github.io/MedTech-360-Hub/) or serve
 
 ## Deployment
 The existing GitHub Pages workflow publishes main. Research data and UI assets are self-contained in this repository, not fetched from the reference repositories at runtime. See Methodology & Audit for source lineage. The Hub uses the original source research timestamp rather than falsely reporting the import as an independent data refresh.
+
+## Workspace layout update
+- Drag the desktop splitter or focus it and use arrow keys to resize both panes; double-click resets width. Collapse to an icon rail or widen navigation. Full/Comfortable content width is independently selectable. Preferences persist locally.
+- Overall content is a session toggle. Executive Leadership retains the full module set; specialist roles receive curated module menus. Overall mode exposes every module and all five decision lenses within the selected domain. This is relevance, not authorization.
+- Primary navigation, role cards and therapy cards use inline SVG icons; domain selection is direct. Market, CI and PMR charts share the navy/teal/blue visual system. Core data files remain unchanged.
+- Dedicated sections own their information: MY HUB links to modules, Insights Engine owns retrieval, News & Alerts owns the feed, Control Center owns follow-up actions, Project Tracker owns status, Reports owns completed output metadata, Knowledge Repository owns source discovery. Evidence references may recur where needed for traceability.
+- User-facing wording uses illustrative/synthetic data and simulated access labels; the public site's authentication and backend limitations remain explicit. The sample login email is workspace@evalueserve.com; password is MedTech360.

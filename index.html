@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MedTech 360 Hub | Intelligence workspace</title>
   <meta name="description" content="Evalueserve MedTech 360 - Competitive Intelligence and Primary Market Research workspace." />
-  <link rel="stylesheet" href="styles-base.css?v=20261203hub1" />
-  <link rel="stylesheet" href="styles-app.css?v=20261203hub1" />
-  <link rel="stylesheet" href="styles-pages.css?v=20261203hub1" />
-  <link rel="stylesheet" href="styles-hub.css?v=20261203hub1" />
+  <link rel="stylesheet" href="styles-base.css?v=20261203hub2" />
+  <link rel="stylesheet" href="styles-app.css?v=20261203hub2" />
+  <link rel="stylesheet" href="styles-pages.css?v=20261203hub2" />
+  <link rel="stylesheet" href="styles-hub.css?v=20261203hub2" />
+  <link rel="stylesheet" href="styles-workspace.css?v=20261203hub2" />
 </head>
 <body>
 <section id="loginScreen" class="auth-screen">
@@ -25,15 +26,15 @@
   </div>
   <div class="auth-panel">
     <div class="auth-card">
-      <div class="badge"><span class="dot"></span> Public demo intelligence workspace</div>
+      <div class="badge"><span class="dot"></span> Public intelligence workspace</div>
       <h2>Welcome to your workspace</h2>
-      <p>Sign in to access MedTech 360. Enterprise SSO and credential access are represented in this prototype.</p>
-      <div class="field"><label for="hubName">Display name (optional)</label><input id="hubName" maxlength="70" autocomplete="off" placeholder="MedTech team" /></div><button class="sso-btn" onclick="goRoleSelection()">◆ &nbsp; Continue with Enterprise SSO</button>
+      <p>Sign in to access MedTech 360. Enterprise SSO and credential access are simulated in this public workspace.</p>
+      <div class="field"><label for="hubName">Display name (optional)</label><input id="hubName" maxlength="70" autocomplete="off" placeholder="MedTech team" /></div><button class="sso-btn" onclick="goRoleSelection()">◆ &nbsp; Continue with simulated SSO</button>
       <div class="divider">or sign in with credentials</div>
-      <div class="field"><label for="email">Demo email</label><input id="email" type="email" placeholder="demo@evalueserve.com" autocomplete="off" /></div>
-      <div class="field"><label for="password">Demo password</label><input id="password" type="password" placeholder="Demo password" autocomplete="off" /></div>
+      <div class="field"><label for="email">Workspace email</label><input id="email" type="email" placeholder="workspace@evalueserve.com" autocomplete="off" /></div>
+      <div class="field"><label for="password">Workspace password</label><input id="password" type="password" placeholder="Demo password" autocomplete="off" /></div>
       <button class="primary-btn" onclick="credentialLogin()">Sign in to MedTech 360</button>
-      <div class="demo-note"><strong>Prototype access:</strong> demo@evalueserve.com / MedTech360<br/>Authentication is simulated. Do not enter real credentials or confidential information.</div>
+      <div class="demo-note"><strong>Sample access:</strong> workspace@evalueserve.com / MedTech360<br/>Authentication is simulated. Do not enter real credentials or confidential information.</div>
     </div>
   </div>
 </section>
@@ -53,7 +54,7 @@
       <h1>What is your role?</h1>
       <p>Your role determines which decisions, signals, modules and assistant responses are prioritized throughout MedTech 360.</p>
     </div>
-    <div class="business-role-grid">
+    <label class="hub-scope-choice"><input id="onboardOverall" type="checkbox" /> <span><strong>Overall content view</strong><small>Explore all functional workstreams in the selected therapy domain. You can switch back to your role-specific view at any time.</small></span></label><div class="business-role-grid">
       <article class="role-card business-role-card"><div class="role-icon">EL</div><h3>Executive Leadership Team</h3><p>Enterprise growth, portfolio performance, strategic risks, critical competitive moves and decision-ready executive signals.</p><ul><li>Executive decision cockpit</li><li>Growth & risk priorities</li><li>Cross-domain strategic synthesis</li></ul><button onclick="chooseBusinessRole('Executive Leadership Team')">Continue as Executive Leadership</button></article>
       <article class="role-card business-role-card"><div class="role-icon">PP</div><h3>Product & Portfolio Management Team</h3><p>Portfolio attractiveness, product gaps, lifecycle opportunities, customer needs, feature benchmarks and innovation priorities.</p><ul><li>Portfolio & whitespace views</li><li>Product / feature intelligence</li><li>VOC-linked opportunity signals</li></ul><button onclick="chooseBusinessRole('Product & Portfolio Management Team')">Continue as Product & Portfolio</button></article>
       <article class="role-card business-role-card"><div class="role-icon">MC</div><h3>Marketing, Branding & Commercial Excellence Team</h3><p>Commercial positioning, messaging, customer segments, pricing, reimbursement intelligence and go-to-market performance.</p><ul><li>Brand & competitor positioning</li><li>Pricing + reimbursement lens</li><li>Customer & channel intelligence</li></ul><button onclick="chooseBusinessRole('Marketing, Branding & Commercial Excellence Team')">Continue as Marketing & Commercial</button></article>
@@ -82,7 +83,7 @@
     <section class="selection-panel domain-selection-panel">
       <div class="selection-panel-head">
         <div><h2>Domain intelligence workspace</h2><p>You can switch domains later without changing your role or access type.</p></div>
-        <div class="field domain-select-field"><label>Selected domain</label><select id="roleDomainSelect" onchange="selectDomain(this.value)"></select></div>
+        
       </div>
       <div id="domainGrid" class="domain-grid"></div>
       <div class="onboarding-actions"><button class="primary-btn" onclick="continueToAccess()">Continue to access type →</button></div>
@@ -109,7 +110,7 @@
     <div class="role-grid access-role-grid">
       <article class="role-card"><div class="role-icon">HO</div><h3>Hub Owner</h3><p>Govern the workspace, curate intelligence priorities, manage taxonomy and shape how teams consume MedTech intelligence.</p><ul><li>Manage workspace configuration</li><li>Prioritize modules & signals</li><li>Govern users and content</li></ul><button onclick="chooseAccessType('Hub Owner')">Enter as Hub Owner</button></article>
       <article class="role-card"><div class="role-icon">CO</div><h3>Contributor</h3><p>Add intelligence, research outputs, expert findings, decision context and commentary to shared workstreams.</p><ul><li>Add and tag intelligence</li><li>Upload research outputs</li><li>Create commentary & actions</li></ul><button onclick="chooseAccessType('Contributor')">Enter as Contributor</button></article>
-      <article class="role-card"><div class="role-icon">VI</div><h3>Viewer</h3><p>Consume approved evidence, dashboards, reports, market signals and role-tailored decision views in read-only mode.</p><ul><li>Explore approved insights</li><li>Filter by domain & evidence</li><li>Export prototype snapshots</li></ul><button onclick="chooseAccessType('Viewer')">Enter as Viewer</button></article>
+      <article class="role-card"><div class="role-icon">VI</div><h3>Viewer</h3><p>Consume approved evidence, dashboards, reports, market signals and role-tailored decision views in read-only mode.</p><ul><li>Explore approved insights</li><li>Filter by domain & evidence</li><li>Export illustrative snapshots</li></ul><button onclick="chooseAccessType('Viewer')">Enter as Viewer</button></article>
     </div>
   </div>
 </section>
@@ -122,7 +123,7 @@
     <button id="navExecutive" class="nav-btn active" onclick="navigate('executive')"><span class="nav-ico">EH</span><span>MY HUB</span></button>
     <button class="nav-btn hub-route" data-hub-route="insights" onclick="navigate('insights')"><span class="nav-ico">AI</span><span>Insights Engine</span></button>
     <button class="nav-btn hub-route" data-hub-route="decisions" onclick="navigate('decisions')"><span class="nav-ico">DO</span><span>Decisions &amp; Opportunities</span></button>
-    <div id="hubPriorityNav"></div><div class="nav-label">Market &amp; competition</div>
+    <div id="hubPriorityNav" hidden></div><div class="nav-label">Market &amp; competition</div>
     <button id="navIndustry" class="nav-btn" onclick="navigate('industry')"><span class="nav-ico">IO</span><span>Industry Overview</span></button>
     <button class="nav-btn hub-route" data-hub-route="control" onclick="navigate('control')"><span class="nav-ico">CC</span><span>Control Center</span></button>
     <button id="navCi" class="nav-parent" onclick="openSegment('ci')"><span class="nav-ico">CI</span><span>Competitive Intelligence</span><span class="chev">›</span></button>
@@ -135,12 +136,13 @@
     <button id="navRepository" class="nav-btn" onclick="navigate('repository')"><span class="nav-ico">KR</span><span>Knowledge Repository</span></button>
     <button class="nav-btn hub-route" data-hub-route="methodology" onclick="navigate('methodology')"><span class="nav-ico">MA</span><span>Methodology &amp; Audit</span></button><div class="sidebar-bottom"><button onclick="logout()">Log out of MedTech 360</button></div>
   </aside>
+  <div id="hubResize" class="hub-resize" role="separator" aria-label="Adjust navigation and content widths" aria-orientation="vertical" tabindex="0" aria-valuemin="200" aria-valuemax="460" aria-valuenow="274" title="Drag or use arrow keys to resize; double-click to reset"></div>
   <main class="main">
     <header class="topbar">
-      <div class="top-left"><button class="secondary-btn hub-menu" id="hubMenu" aria-controls="hubSidebar" aria-expanded="false" onclick="hubToggleMenu()">Menu</button>
+      <div class="top-left"><button class="secondary-btn hub-layout-toggle" id="hubCollapse" type="button" aria-label="Collapse navigation" title="Collapse or expand navigation"></button><button class="secondary-btn hub-menu" id="hubMenu" aria-controls="hubSidebar" aria-expanded="false" onclick="hubToggleMenu()">Menu</button>
         <div class="crumb"><small id="breadcrumbSmall">MedTech 360 / Executive Hub</small><strong id="breadcrumbTitle">Daily decision center</strong></div>
       </div>
-      <div class="top-actions">
+      <div class="top-actions"><label class="hub-scope-switch" title="Show all functional workstreams"><input id="hubOverall" type="checkbox" /><span>Overall content</span></label><button class="secondary-btn hub-width-btn" id="hubWiden" type="button" title="Widen or restore navigation" aria-label="Widen navigation"></button><label class="hub-content-size"><span>Content width</span><select id="hubContentWidth" aria-label="Content width"><option value="full">Full</option><option value="comfortable">Comfortable</option></select></label>
         <select id="topDomainSelect" class="top-domain" onchange="switchDomain(this.value)"></select>
         <div class="search-box"><input id="globalSearch" aria-label="Search intelligence" onkeydown="if(event.key==='Enter')runGlobalSearch()" placeholder="Search evidence, companies, topics..." /><button type="button" onclick="runGlobalSearch()" aria-label="Search">Go</button></div>
         <button class="secondary-btn" onclick="hubChangeContext()">Change context</button><button id="accessActionBtn" class="access-action-btn" onclick="handleAccessAction()">Read-only mode</button><button class="logout-btn" onclick="logout()">Log out</button>
@@ -148,43 +150,44 @@
       </div>
     </header>
     <div class="research-refresh-bar"  aria-label="Public intelligence freshness"><span><strong>Last refreshed:</strong> <time id="medtechLastRefreshed">Not verified</time></span><span >Public-source intelligence · historical and illustrative data retain their reference periods</span></div>
-    <div class="hub-data-notice">Public-source snapshot and illustrative PMR / market-model data are distinct. No client-confidential project files are hosted here.</div><div id="pageContent" class="page" tabindex="-1"></div>
+    <div class="hub-data-notice" role="note">Public-source snapshot and illustrative PMR / market-model data are distinct. No client-confidential project files are hosted here.</div><div id="pageContent" class="page" tabindex="-1"></div>
   </main>
 </section>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="data-base.js?v=20261203hub1"></script>
-<script src="data-domains-1.js?v=20261203hub1"></script>
-<script src="data-domains-2.js?v=20261203hub1"></script>
-<script src="data-domains-3.js?v=20261203hub1"></script>
-<script src="data-evidence.js?v=20261203hub1"></script>
-<script src="data-enrichment.js?v=20261203hub1"></script>
-<script src="data-executive.js?v=20261203hub1"></script>
-<script src="data-executive-strategy.js?v=20261203hub1"></script>
-<script src="data-executive-daily.js?v=20261203hub1"></script>
-<script src="data-ci.js?v=20261203hub1"></script>
-<script src="data-pmr.js?v=20261203hub1"></script>
-<script src="data-pmr-demo.js?v=20261203hub1"></script>
-<script src="data-pmr-demo-v2.js?v=20261203hub1"></script>
-<script src="data-pageviews.js?v=20261203hub1"></script>
-<script src="data-company-profiles-1.js?v=20261203hub1"></script>
-<script src="data-company-profiles-2.js?v=20261203hub1"></script>
-<script src="data-company-profiles-3.js?v=20261203hub1"></script>
-<script src="data-company-profiles-4.js?v=20261203hub1"></script>
-<script src="data-ci-intelligence.js?v=20261203hub1"></script>
-<script src="data-ci-intelligence-extra.js?v=20261203hub1"></script>
-<script src="data-ci-intelligence-more-1.js?v=20261203hub1"></script>
-<script src="data-ci-intelligence-more-2.js?v=20261203hub1"></script>
-<script src="data-research-refresh-20261202.js?v=20261203hub1"></script>
-<script src="app-core.js?v=20261203hub1"></script>
-<script src="app-executive.js?v=20261203hub1"></script>
-<script src="app-executive-hub.js?v=20261203hub1"></script>
-<script src="app-company-profiles.js?v=20261203hub1"></script>
-<script src="app-ci-intelligence.js?v=20261203hub1"></script>
-<script src="app-ci-intelligence-v2.js?v=20261203hub1"></script>
-<script src="app-pmr-intelligence.js?v=20261203hub1"></script>
-<script src="app-pmr-intelligence-v2.js?v=20261203hub1"></script>
-<script src="app-knowledge-repository.js?v=20261203hub1"></script>
-<script src="app-subpages.js?v=20261203hub1"></script>
-<script src="app-hub.js?v=20261203hub1"></script>
+<script src="data-base.js?v=20261203hub2"></script>
+<script src="data-domains-1.js?v=20261203hub2"></script>
+<script src="data-domains-2.js?v=20261203hub2"></script>
+<script src="data-domains-3.js?v=20261203hub2"></script>
+<script src="data-evidence.js?v=20261203hub2"></script>
+<script src="data-enrichment.js?v=20261203hub2"></script>
+<script src="data-executive.js?v=20261203hub2"></script>
+<script src="data-executive-strategy.js?v=20261203hub2"></script>
+<script src="data-executive-daily.js?v=20261203hub2"></script>
+<script src="data-ci.js?v=20261203hub2"></script>
+<script src="data-pmr.js?v=20261203hub2"></script>
+<script src="data-pmr-demo.js?v=20261203hub2"></script>
+<script src="data-pmr-demo-v2.js?v=20261203hub2"></script>
+<script src="data-pageviews.js?v=20261203hub2"></script>
+<script src="data-company-profiles-1.js?v=20261203hub2"></script>
+<script src="data-company-profiles-2.js?v=20261203hub2"></script>
+<script src="data-company-profiles-3.js?v=20261203hub2"></script>
+<script src="data-company-profiles-4.js?v=20261203hub2"></script>
+<script src="data-ci-intelligence.js?v=20261203hub2"></script>
+<script src="data-ci-intelligence-extra.js?v=20261203hub2"></script>
+<script src="data-ci-intelligence-more-1.js?v=20261203hub2"></script>
+<script src="data-ci-intelligence-more-2.js?v=20261203hub2"></script>
+<script src="data-research-refresh-20261202.js?v=20261203hub2"></script>
+<script src="app-core.js?v=20261203hub2"></script>
+<script src="app-executive.js?v=20261203hub2"></script>
+<script src="app-executive-hub.js?v=20261203hub2"></script>
+<script src="app-company-profiles.js?v=20261203hub2"></script>
+<script src="app-ci-intelligence.js?v=20261203hub2"></script>
+<script src="app-ci-intelligence-v2.js?v=20261203hub2"></script>
+<script src="app-pmr-intelligence.js?v=20261203hub2"></script>
+<script src="app-pmr-intelligence-v2.js?v=20261203hub2"></script>
+<script src="app-knowledge-repository.js?v=20261203hub2"></script>
+<script src="app-subpages.js?v=20261203hub2"></script>
+<script src="app-hub.js?v=20261203hub2"></script>
+<script src="app-workspace.js?v=20261203hub2"></script>
 </body>
 </html>

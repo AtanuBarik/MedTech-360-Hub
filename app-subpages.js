@@ -1,5 +1,5 @@
 function renderSegmentOverview(type){
-  const list=type==='ci'?CI_SUBSEGMENTS:PMR_SUBSEGMENTS;
+  const list=(type==='ci'?CI_SUBSEGMENTS:PMR_SUBSEGMENTS).filter(x=>!window.hubScopeAllows||window.hubScopeAllows(type,x.id));
   const name=type==='ci'?'Competitive Intelligence':'Primary Market Research';
   const d=DOMAIN_DATA[currentDomain],en=enrichment();
   $('breadcrumbSmall').textContent='MedTech 360 / '+name;
@@ -10,9 +10,9 @@ function renderSegmentOverview(type){
     '<h1>'+name+'</h1><p>'+(type==='ci'?'A connected capability stack for continuous market sensing, competitor monitoring and strategic interpretation.':'A modular research stack to validate market hypotheses directly with customers, clinicians, buyers, patients and experts.')+
     ' The current view is configured for <b>'+esc(currentDomain)+'</b> and '+esc(theme)+'.</p></div></div>'+
     activeFilterNote()+
-    '<div class="research-note"><strong>Domain context:</strong> '+esc(d.landscape)+' '+(en.market?'<b>Public market context:</b> '+esc(en.market.label)+' is estimated at $'+en.market.current.toFixed(2)+'B in '+en.market.currentYear+'.':'')+'</div>'+
+    
     '<section class="section"><div class="capability-grid">'+list.map(x=>'<button class="cap-card" onclick="navigate(\''+type+'\',\''+x.id+'\')"><div class="cap-icon">'+x.icon+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.overview)+'</p><span class="go">Open dedicated page →</span></button>').join('')+'</div></section>'+
-    (type==='pmr'&&typeof renderPMRPortfolioOverview==='function'?renderPMRPortfolioOverview():'');
+    (type==='pmr'?'<section class="section"><button class="hub-button" onclick="navigate(\'projects\')">Open research project tracker →</button></section>':'');
 }
 
 function scoreFrom(id,offset){let s=0;for(const c of id+currentDomain)s=(s+c.charCodeAt(0))%31;return Math.min(96,58+s+offset)}
