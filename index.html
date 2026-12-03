@@ -1,414 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#122c43">
-<title>MedTech 360 Hub | Intelligence workspace</title>
-<style>
-:root {
-  color-scheme:light;
-  --ink:#182b3d; --muted:#52677b; --brand:#122c43; --brand-deep:#102539;
-  --accent:#006e70; --accent-hover:#005b5e; --accent-soft:#e8f5f3;
-  --bg:#f3f6fa; --surface:#ffffff; --line:#d8e2ea; --warning:#80511b;
-  --radius:16px; --shadow:0 5px 22px rgba(24,43,61,.06); --ease:180ms ease;
-}
-*{box-sizing:border-box}
-html{font-size:100%;scroll-behavior:smooth}
-body{margin:0;min-width:280px;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Inter,system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:1rem;line-height:1.6}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:disabled{cursor:not-allowed;opacity:.55}
-button,a,input,summary{touch-action:manipulation}
-:focus-visible{outline:3px solid #007b91;outline-offset:3px}
-[hidden],.hidden{display:none!important}
-h1,h2,h3,h4,p{margin-top:0}
-h1,h2,h3,h4{line-height:1.25;overflow-wrap:anywhere;letter-spacing:-.025em}
-p{margin-bottom:1rem;overflow-wrap:anywhere}
-small,.meta{font-size:.875rem;line-height:1.5;color:var(--muted)}
-.eyebrow{font-size:.875rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 .55rem}
-.skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:12px 18px;background:white;color:var(--ink);border-radius:8px;transform:translateY(-150%)}
-.skip-link:focus{transform:translateY(0)}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:13px;background:#087d7e;color:#fff;font-size:.875rem;font-weight:800;letter-spacing:-.04em;box-shadow:0 5px 16px #0e374633}
-.brand strong{font-size:1.2rem;letter-spacing:-.035em;display:block;line-height:1.3}
-.brand small{display:block;margin-top:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid transparent;border-radius:10px;padding:10px 18px;background:var(--accent);color:#fff;font-weight:650;line-height:1.4;text-align:center;transition:background var(--ease),box-shadow var(--ease),transform var(--ease)}
-.btn:hover{background:var(--accent-hover);box-shadow:0 3px 12px #005b5e24}
-.btn:active{transform:translateY(1px)}
-.btn.alt{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn.alt:hover{background:#eff5f7;border-color:#a9c3ce}
-.card{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
-.grid{display:grid;gap:18px;min-width:0}
-.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.notice{font-size:.875rem;color:var(--warning);background:#fff7e9;border:1px solid #f0dfc0;border-radius:10px;padding:12px 14px;margin:16px 0 0;line-height:1.5}
-.onboard{min-height:100vh;display:grid;grid-template-columns:minmax(270px, .72fr) minmax(0,1.55fr)}
-.onboard-rail{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:clamp(24px,4vw,64px);background:radial-gradient(ellipse at 0% 100%,#195762 0,transparent 58%),linear-gradient(150deg,#142f48,#102539);color:#fff}
-.onboard-rail .brand small,.onboard-rail p{color:#d0e1ed}
-.onboard-rail .eyebrow{color:#95ded8}
-.rail-copy h2{font-size:clamp(1.9rem,3.2vw,3.1rem);margin:0 0 18px;max-width:15ch}
-.rail-copy p{max-width:37ch;font-size:1.05rem}
-.rail-foot{font-size:.875rem;color:#c8dbe8}
-.onboard-body{padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center;min-width:0;max-width:1160px;width:100%;margin:0 auto}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;margin:0 0 28px;list-style:none}
-.steps li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:3px solid var(--line);color:var(--muted);font-size:.875rem;font-weight:600}
-.steps li[aria-current=step]{color:var(--accent);border-color:var(--accent)}
-.steps li.done{color:var(--accent);border-color:#83beb7}
-.step{padding:clamp(22px,3vw,40px);animation:appear .24s ease both}
-.step h2{font-size:clamp(1.65rem,2.7vw,2.35rem);margin:0 0 10px}
-.step .sub{color:var(--muted);margin:0 0 24px;max-width:72ch}
-.choice{display:flex;align-items:flex-start;gap:12px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:17px;background:#fff;cursor:pointer;transition:border-color var(--ease),background var(--ease),box-shadow var(--ease)}
-.choice:hover{border-color:#7ab7b6;background:#f5fbfa}
-.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
-.choice:focus-within{outline:3px solid #007b91;outline-offset:2px}
-.choice input{flex:none;accent-color:var(--accent);width:19px;height:19px;margin:3px 0 0}
-.choice b{display:block;font-size:1rem;line-height:1.35;margin-bottom:6px;overflow-wrap:anywhere}
-.choice .description{display:block;color:var(--muted);font-size:.9375rem;line-height:1.5}
-.actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:25px}
-.field{display:grid;gap:7px;margin-bottom:16px}
-.field label{font-size:.9375rem;font-weight:650}
-.field input,.composer input{border:1px solid #b6c7d4;border-radius:10px;min-height:46px;padding:12px 14px;background:#fff;color:var(--ink);width:100%;min-width:0}
-.login-tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 20px}
-.tabbtn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);background:#fff;font-weight:600;min-height:44px}
-.tabbtn.active{color:var(--accent);background:var(--accent-soft);border-color:#91c7c0}
-.sso{border:1px solid var(--line);border-radius:12px;padding:20px;background:#f8fafc}
-.sso p{color:var(--muted);margin:8px 0 18px}
-.app-shell{max-width:1760px;margin:auto;padding:0 28px 36px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0}
-.topbar .brand small{font-size:.875rem}
-.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.prototype{display:inline-flex;align-items:center;gap:7px;font-size:.875rem;color:var(--muted);font-weight:600}
-.prototype:before{content:"";width:8px;height:8px;background:#bd812c;border-radius:50%}
-.context{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 28px;padding:15px 20px;margin-bottom:22px}
-.context div{min-width:0}
-.context small{display:block;font-weight:650;margin-bottom:2px}
-.context strong{display:block;font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
-.dashboard{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start;gap:24px}
-.sidebar{position:sticky;top:18px;border-radius:16px;background:var(--brand);color:#fff;box-shadow:var(--shadow);padding:18px 12px;max-height:calc(100vh - 36px);overflow:auto}
-.nav-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px}
-.nav-heading strong{font-size:1rem}
-.navtitle{font-size:.875rem;letter-spacing:.075em;text-transform:uppercase;color:#b7cbdc;font-weight:650;margin:24px 10px 9px}
-.navitem{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#e0ebf4;margin:3px 0;font-size:.9375rem;font-weight:550;line-height:1.4;transition:background var(--ease),color var(--ease)}
-.navitem:hover{background:#24465e;color:#fff}
-.navitem[aria-current=page]{background:#d8f3ee;color:#103e43;border-color:#a8ded4;font-weight:700}
-.navitem:focus-visible{outline-color:#9be6e0}
-.navicon{display:grid;place-items:center;flex:none;width:23px;height:23px;font-size:.875rem;font-weight:700;color:inherit;border:1px solid currentColor;border-radius:6px;opacity:.85}
-.nav-toggle{display:none}
-.main{display:grid;gap:20px;min-width:0}
-.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.page-heading h1{font-size:clamp(1.65rem,2.6vw,2.25rem);margin:0 0 6px}
-.page-heading p{margin:0;color:var(--muted)}
-.breadcrumb{font-size:.875rem;color:var(--muted);margin:0 0 8px;overflow-wrap:anywhere}
-.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:stretch;padding:clamp(22px,3vw,34px);background:radial-gradient(ellipse at 100% 0%,#245c67,transparent 65%),linear-gradient(130deg,#142e45,#153e51);color:#fff;border-color:transparent}
-.hero .eyebrow{color:#a4e4de}
-.hero h2{font-size:clamp(1.55rem,2.5vw,2.2rem);margin:0 0 12px;max-width:30ch}
-.hero p{margin:0;color:#e2edf4;line-height:1.65}
-.signalbox{display:flex;flex-direction:column;justify-content:center;border:1px solid #ffffff38;border-radius:13px;padding:20px;background:#ffffff0e;min-width:0}
-.signalbox small{color:#d4e8ef}
-.signalbox .big{font-size:clamp(1.35rem,2vw,1.75rem);font-weight:750;line-height:1.25;margin:9px 0;overflow-wrap:anywhere}
-.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.kpi{padding:20px;display:flex;flex-direction:column;gap:8px}
-.kpi .metric-label{color:var(--muted);font-size:.9375rem;font-weight:650;line-height:1.4}
-.kpi b{display:block;font-size:clamp(1.6rem,2.7vw,2.05rem);font-weight:750;color:var(--accent);line-height:1.25;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.module{padding:clamp(18px,2.3vw,26px)}
-.module h3{font-size:1.25rem;margin:0 0 8px}
-.section-sub{margin:0 0 18px;color:var(--muted);font-size:.9375rem}
-.workstreams{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.ws{display:flex;flex-direction:column;padding:20px;box-shadow:none;transition:border-color var(--ease),box-shadow var(--ease),transform var(--ease);background:#fff}
-.ws:hover{border-color:#89bdbb;box-shadow:0 6px 18px #123c4410}
-.ws h4{font-size:1.1rem;margin:0 0 12px}
-.ws ul{padding-left:20px;margin:0 0 18px;color:var(--muted);font-size:1rem;line-height:1.55}
-.ws li+li{margin-top:5px}
-.ws .ws-footer{margin-top:auto;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;justify-content:space-between}
-.tag{display:inline-block;border-radius:6px;background:var(--accent-soft);color:#075a5b;font-size:.875rem;font-weight:650;padding:5px 9px;line-height:1.4}
-.text-button{border:0;background:transparent;color:var(--accent);font-size:.9375rem;font-weight:700;padding:6px 0;min-height:36px;text-align:left}
-.text-button:hover{text-decoration:underline}
-.detail-card{padding:24px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
-.detail-card h4{font-size:1.05rem;margin:0}
-.chart{display:grid;gap:14px;margin-top:20px}
-.bar-row{display:grid;grid-template-columns:minmax(95px,116px) minmax(0,1fr) 35px;align-items:center;gap:10px}
-.bar-label{font-size:.9375rem;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
-.track{height:13px;background:#e5edf2;border-radius:99px;overflow:hidden}
-.bar{height:100%;background:linear-gradient(90deg,#007c80,#369b9e);border-radius:99px;transform-origin:left;animation:grow .45s ease both}
-.bar-value{text-align:right;font-size:.9375rem;font-weight:700;font-variant-numeric:tabular-nums}
-.list{display:grid;gap:12px}
-.item{border:1px solid var(--line);border-radius:12px;background:#f9fbfc;padding:16px;min-width:0}
-.item b{display:block;font-size:1rem;line-height:1.4}
-.item p{font-size:1rem;color:var(--muted);line-height:1.6;margin:7px 0 0}
-.src{font-size:.875rem;font-weight:600;color:var(--accent);margin-top:9px;overflow-wrap:anywhere}
-.chat{position:fixed;inset:0 0 0 auto;margin:0;max-height:100%;height:100dvh;width:min(480px,100%);max-width:100%;border:0;border-left:1px solid var(--line);border-radius:16px 0 0 16px;padding:0;color:var(--ink);background:#fff;box-shadow:-12px 0 55px #112d4540}
-.chat[open]{display:flex;flex-direction:column;animation:slide-in .22s ease both}
-.chat::backdrop{background:#10253970}
-.chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:22px;border-bottom:1px solid var(--line)}
-.chat h2{font-size:1.25rem;margin:0 0 5px}
-.chat .persona{font-size:.9375rem;color:var(--accent);margin:0}
-.chatlog{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:20px;overscroll-behavior:contain}
-.bubble{padding:13px 15px;border-radius:12px;font-size:1rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot{background:#f0f4f8;border:1px solid #dce6ee}
-.user{background:var(--accent-soft);border:1px solid #b9dcd6;align-self:flex-end;max-width:95%}
-.chat-bottom{padding:16px 20px 22px;border-top:1px solid var(--line)}
-.composer{display:flex;gap:8px;align-items:center}
-.composer .btn{flex:none}
-.chat-bottom .notice{margin-top:12px}
-.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.view-enter{animation:appear .24s ease both}
-@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@keyframes slide-in{from{opacity:0;transform:translateX(25px)}to{opacity:1;transform:translateX(0)}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-width:1150px){.app-shell{padding:0 20px 28px}.dashboard{grid-template-columns:225px minmax(0,1fr);gap:18px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.onboard{grid-template-columns:minmax(220px,.65fr) minmax(0,1.65fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.onboard{display:block}.onboard-rail{padding:22px 24px;gap:0}.rail-copy,.rail-foot{display:none}.onboard-body{padding:24px}.dashboard{grid-template-columns:1fr}.sidebar{position:static;max-height:none;overflow:visible}.nav-toggle{display:inline-flex}.sidebar:not(.expanded) #navContents{display:none}.hero{grid-template-columns:1fr}.app-shell{padding:0 16px 24px}.grid2{grid-template-columns:1fr}.step .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.onboard-body{padding:14px}.step{padding:18px}.step .grid2,.grid3{grid-template-columns:1fr}.steps{gap:5px;margin-bottom:16px}.steps li{font-size:.875rem;display:block;overflow-wrap:anywhere}.brand strong{font-size:1.1rem}.topbar{padding:16px 0}.top-actions{width:100%}.top-actions .btn{flex:1}.prototype{width:100%}.context{padding:14px;gap:12px;flex-direction:column}.kpis{gap:10px}.kpi{padding:14px}.hero,.module{padding:18px}.workstreams{grid-template-columns:1fr}.bar-row{grid-template-columns:minmax(78px,95px) minmax(0,1fr) 30px;gap:7px}.chat{border-radius:0}.chat-head,.chatlog,.chat-bottom{padding:16px}.chat-bottom .notice{font-size:.875rem}}
-@media(max-width:350px){.kpis{grid-template-columns:1fr}.top-actions .btn{flex-basis:100%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedTech 360 Hub | Intelligence workspace</title>
+  <meta name="description" content="Evalueserve MedTech 360 - Competitive Intelligence and Primary Market Research workspace." />
+  <link rel="stylesheet" href="styles-base.css?v=20261203hub1" />
+  <link rel="stylesheet" href="styles-app.css?v=20261203hub1" />
+  <link rel="stylesheet" href="styles-pages.css?v=20261203hub1" />
+  <link rel="stylesheet" href="styles-hub.css?v=20261203hub1" />
 </head>
 <body>
-<a class="skip-link" href="#mainContent" id="skipLink" hidden>Skip to main content</a>
-<div class="onboard" id="onboard">
-  <aside class="onboard-rail">
-    <div class="brand"><div class="logo" aria-hidden="true">M360</div><div><strong>MedTech 360 Hub</strong><small>Intelligence workspace</small></div></div>
-    <div class="rail-copy"><p class="eyebrow">Built for MedTech decisions</p><h2>Intelligence that fits your role.</h2><p>Explore market signals, customer needs, clinical evidence, innovation and growth through a focused decision-support workspace.</p></div>
-    <div class="rail-foot">Role-aware &middot; Domain-specific &middot; Decision-oriented</div>
-  </aside>
-  <div class="onboard-body">
-    <ol class="steps" aria-label="Setup progress" id="steps"><li aria-current="step">01 Access</li><li>02 Role</li><li>03 Domain</li><li>04 Mode</li></ol>
-    <section id="auth" class="card step" aria-labelledby="authTitle">
-      <p class="eyebrow">Welcome to your workspace</p><h2 id="authTitle" tabindex="-1">Secure access</h2><p class="sub">Choose enterprise SSO or the demo username-password experience. Production SSO requires connection to your identity provider.</p>
-      <div class="login-tabs" aria-label="Sign-in method"><button type="button" class="tabbtn active" aria-pressed="true" onclick="showLogin('sso',this)">Enterprise SSO</button><button type="button" class="tabbtn" aria-pressed="false" onclick="showLogin('pwd',this)">Username &amp; password</button></div>
-      <div id="sso" class="sso"><b>Continue with enterprise identity</b><p>Designed for Microsoft Entra ID, Okta, or Google Cloud Identity.</p><button class="btn" type="button" onclick="go('role')">Continue with SSO <span aria-hidden="true">&rarr;</span></button></div>
-      <form id="pwd" class="hidden" onsubmit="event.preventDefault();go('role')"><div class="field"><label for="demoEmail">Demo email</label><input id="demoEmail" type="text" placeholder="name@example.com" autocomplete="off"></div><div class="field"><label for="demoPassword">Demo password</label><input id="demoPassword" type="password" placeholder="Demo only" autocomplete="off"></div><div class="actions"><button class="btn" type="submit">Sign in to demo</button></div></form>
-      <p class="notice">Prototype only — no real authentication or authorization is implemented. Do not enter actual credentials.</p>
-    </section>
-    <section id="role" class="card step hidden" aria-labelledby="roleTitle"><p class="eyebrow">Personalize your workspace</p><h2 id="roleTitle" tabindex="-1">Select your role</h2><p class="sub">Your dashboard, prompts, signals, KPIs and content hierarchy adapt to the priorities of your function.</p><div class="grid grid2" id="roles" role="group" aria-label="Available roles"></div><div class="actions"><button class="btn alt" type="button" onclick="go('auth')">Back</button><button class="btn" id="roleContinue" type="button" onclick="nextFrom('role','domain')" disabled>Continue &rarr;</button></div></section>
-    <section id="domain" class="card step hidden" aria-labelledby="domainTitle"><p class="eyebrow">Set your intelligence focus</p><h2 id="domainTitle" tabindex="-1">Select a MedTech domain</h2><p class="sub">Domain selection determines market context, source signals, competitor lens and relevant dashboard themes.</p><div class="grid grid2" id="domains" role="group" aria-label="Available MedTech domains"></div><div class="actions"><button class="btn alt" type="button" onclick="go('role')">Back</button><button class="btn" id="domainContinue" type="button" onclick="nextFrom('domain','access')" disabled>Continue &rarr;</button></div></section>
-    <section id="access" class="card step hidden" aria-labelledby="accessTitle"><p class="eyebrow">Finalize your setup</p><h2 id="accessTitle" tabindex="-1">Choose access mode</h2><p class="sub">This demo records the selected access context. It does not enforce production permissions.</p><div class="grid grid3" id="accesses" role="group" aria-label="Available access modes"></div><div class="actions"><button class="btn alt" type="button" onclick="go('domain')">Back</button><button class="btn" id="accessContinue" type="button" onclick="launch()" disabled>Open dashboard &rarr;</button></div></section>
+<section id="loginScreen" class="auth-screen">
+  <div class="auth-visual">
+    <div class="ev-logo">MedTech 360 <span>Hub</span></div>
+    <div class="auth-copy">
+      <div class="kicker" style="color:#f4a9c4">Life Sciences & Healthcare</div>
+      <h1>MedTech <em>360 Hub</em></h1>
+      <p>A role-based intelligence workspace connecting industry research, competitive intelligence, primary market research, domain expertise, and decision-ready analytics for MedTech teams.</p>
+    </div>
+    <div class="domain-pills">
+      <span>Immunodiagnostics</span><span>Diabetes Monitoring & BGM</span><span>Eye Health</span><span>Orthopedics & Sports medicine</span><span>Advanced wound management</span><span>Clinical laboratory services</span>
+    </div>
   </div>
-</div>
-<div id="app" class="app-shell hidden">
-  <header class="topbar">
-    <div class="brand"><div class="logo" aria-hidden="true">M360</div><div><strong>MedTech 360 Hub</strong><small>Intelligence &amp; decision support</small></div></div>
-    <div class="top-actions"><span class="prototype">Prototype workspace</span><button class="btn alt" type="button" onclick="go('role')">Change context</button><button class="btn" id="openCopilot" type="button" aria-haspopup="dialog">Open Copilot <span aria-hidden="true">&rarr;</span></button></div>
-  </header>
-  <div class="card context" aria-label="Current workspace context"><div><small>Role</small><strong id="ctxRole"></strong></div><div><small>Therapy domain</small><strong id="ctxDomain"></strong></div><div><small>Access mode</small><strong id="ctxAccess"></strong></div></div>
-  <div class="dashboard">
-    <nav class="sidebar" aria-label="Workspace navigation"><div class="nav-heading"><strong>Workspace</strong><button class="btn alt nav-toggle" id="navToggle" type="button" aria-controls="navContents" aria-expanded="false">Menu</button></div><div id="navContents"><p class="navtitle">Overview</p><button class="navitem" type="button" data-view="overview" aria-current="page"><span class="navicon" aria-hidden="true">&#9638;</span>Executive snapshot</button><p class="navtitle">Role workstreams</p><div id="roleNav"></div><p class="navtitle">Decision support</p><button class="navitem" type="button" data-view="signals"><span class="navicon" aria-hidden="true">&#9673;</span>Signals &amp; alerts</button><button class="navitem" type="button" data-view="pulse"><span class="navicon" aria-hidden="true">&#8599;</span>Opportunity pulse</button><button class="navitem" type="button" data-view="evidence"><span class="navicon" aria-hidden="true">&#9636;</span>Research &amp; evidence</button></div></nav>
-    <main class="main" id="mainContent" tabindex="-1">
-      <div class="page-heading"><div><p class="breadcrumb" id="breadcrumb">Workspace / Overview</p><h1 id="pageTitle" tabindex="-1">Executive snapshot</h1><p id="pageDescription">Your role-specific intelligence at a glance.</p></div><button class="btn alt hidden" id="backOverview" type="button">Back to overview</button></div>
-      <section class="card hero" id="hero"><div><p class="eyebrow">Your intelligence workspace</p><h2 id="heroTitle"></h2><p id="heroText"></p></div><div class="signalbox"><small>Current strategic lens</small><div class="big" id="lens"></div><small id="lensSub"></small></div></section>
-      <section class="grid kpis" id="kpis" aria-label="Illustrative dashboard metrics"></section>
-      <section class="card module" id="architecture"><h3>Role-specific intelligence architecture</h3><p class="section-sub">Explore the five workstreams tailored to your function.</p><div class="grid workstreams" id="workstreams"></div></section>
-      <section class="card module hidden" id="detail"><h3 id="detailTitle"></h3><p class="section-sub" id="detailDescription"></p><div class="grid grid2" id="detailTopics"></div></section>
-      <div class="grid grid2" id="insights">
-        <section class="card module" id="pulsePanel"><h3>Domain opportunity pulse</h3><p class="section-sub">Illustrative index by decision area (0–100).</p><div class="chart" id="chart" aria-label="Illustrative opportunity scores"></div><p class="notice">Demo visualization only. Replace with project-specific sourced metrics before client use.</p></section>
-        <section class="card module" id="signalsPanel"><h3>Priority signals</h3><p class="section-sub">Research context for your selected therapy domain.</p><div class="list" id="signals"></div></section>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="badge"><span class="dot"></span> Public demo intelligence workspace</div>
+      <h2>Welcome to your workspace</h2>
+      <p>Sign in to access MedTech 360. Enterprise SSO and credential access are represented in this prototype.</p>
+      <div class="field"><label for="hubName">Display name (optional)</label><input id="hubName" maxlength="70" autocomplete="off" placeholder="MedTech team" /></div><button class="sso-btn" onclick="goRoleSelection()">◆ &nbsp; Continue with Enterprise SSO</button>
+      <div class="divider">or sign in with credentials</div>
+      <div class="field"><label for="email">Demo email</label><input id="email" type="email" placeholder="demo@evalueserve.com" autocomplete="off" /></div>
+      <div class="field"><label for="password">Demo password</label><input id="password" type="password" placeholder="Demo password" autocomplete="off" /></div>
+      <button class="primary-btn" onclick="credentialLogin()">Sign in to MedTech 360</button>
+      <div class="demo-note"><strong>Prototype access:</strong> demo@evalueserve.com / MedTech360<br/>Authentication is simulated. Do not enter real credentials or confidential information.</div>
+    </div>
+  </div>
+</section>
+
+<section id="roleScreen" class="role-screen hidden">
+  <div class="role-top">
+    <div class="ev-logo">MedTech 360 <span>Hub</span></div>
+    <button class="secondary-btn" onclick="logout()">Sign out</button>
+  </div>
+  <div class="role-wrap onboarding-wrap">
+    <div class="onboarding-steps" aria-label="Onboarding progress">
+      <span class="done">1</span><i></i><span class="active">2</span><i></i><span>3</span><i></i><span>4</span>
+      <small>Sign in</small><small>Business role</small><small>Domain</small><small>Access type</small>
+    </div>
+    <div class="role-title">
+      <div class="kicker">Personalize your intelligence experience</div>
+      <h1>What is your role?</h1>
+      <p>Your role determines which decisions, signals, modules and assistant responses are prioritized throughout MedTech 360.</p>
+    </div>
+    <div class="business-role-grid">
+      <article class="role-card business-role-card"><div class="role-icon">EL</div><h3>Executive Leadership Team</h3><p>Enterprise growth, portfolio performance, strategic risks, critical competitive moves and decision-ready executive signals.</p><ul><li>Executive decision cockpit</li><li>Growth & risk priorities</li><li>Cross-domain strategic synthesis</li></ul><button onclick="chooseBusinessRole('Executive Leadership Team')">Continue as Executive Leadership</button></article>
+      <article class="role-card business-role-card"><div class="role-icon">PP</div><h3>Product & Portfolio Management Team</h3><p>Portfolio attractiveness, product gaps, lifecycle opportunities, customer needs, feature benchmarks and innovation priorities.</p><ul><li>Portfolio & whitespace views</li><li>Product / feature intelligence</li><li>VOC-linked opportunity signals</li></ul><button onclick="chooseBusinessRole('Product & Portfolio Management Team')">Continue as Product & Portfolio</button></article>
+      <article class="role-card business-role-card"><div class="role-icon">MC</div><h3>Marketing, Branding & Commercial Excellence Team</h3><p>Commercial positioning, messaging, customer segments, pricing, reimbursement intelligence and go-to-market performance.</p><ul><li>Brand & competitor positioning</li><li>Pricing + reimbursement lens</li><li>Customer & channel intelligence</li></ul><button onclick="chooseBusinessRole('Marketing, Branding & Commercial Excellence Team')">Continue as Marketing & Commercial</button></article>
+      <article class="role-card business-role-card"><div class="role-icon">SB</div><h3>Strategy & Business Development Team</h3><p>Market attractiveness, adjacencies, partnerships, M&A signals, competitor strategy and strategic opportunity assessment.</p><ul><li>Partnership / M&A watch</li><li>Market & adjacency scouting</li><li>Strategic competitor moves</li></ul><button onclick="chooseBusinessRole('Strategy & Business Development Team')">Continue as Strategy & BD</button></article>
+      <article class="role-card business-role-card"><div class="role-icon">MR</div><h3>Medical & Clinical Affairs, R&D & Innovation Team</h3><p>Clinical evidence, unmet needs, emerging technology, workflow gaps, innovation signals and research-led opportunity areas.</p><ul><li>Clinical & evidence signals</li><li>Unmet-need synthesis</li><li>R&D / innovation scouting</li></ul><button onclick="chooseBusinessRole('Medical & Clinical Affairs, R&D & Innovation Team')">Continue as Medical / R&D</button></article>
+    </div>
+  </div>
+</section>
+
+<section id="domainScreen" class="role-screen hidden">
+  <div class="role-top">
+    <button class="secondary-btn" onclick="goBackToRole()">← Back</button>
+    <div class="ev-logo">MedTech 360 <span>Hub</span></div>
+    <button class="secondary-btn" onclick="logout()">Sign out</button>
+  </div>
+  <div class="role-wrap onboarding-wrap">
+    <div class="onboarding-steps" aria-label="Onboarding progress">
+      <span class="done">1</span><i></i><span class="done">2</span><i></i><span class="active">3</span><i></i><span>4</span>
+      <small>Sign in</small><small>Business role</small><small>Domain</small><small>Access type</small>
+    </div>
+    <div class="role-title">
+      <div class="kicker">Choose your MedTech domain</div>
+      <h1>Which market should we focus on?</h1>
+      <p>The selected domain controls the market data, competitive landscape, PMR evidence, company profiles and role-specific assistant context shown in the platform.</p>
+    </div>
+    <section class="selection-panel domain-selection-panel">
+      <div class="selection-panel-head">
+        <div><h2>Domain intelligence workspace</h2><p>You can switch domains later without changing your role or access type.</p></div>
+        <div class="field domain-select-field"><label>Selected domain</label><select id="roleDomainSelect" onchange="selectDomain(this.value)"></select></div>
       </div>
-      <section class="card module" id="evidence"><h3>Research &amp; evidence layer</h3><p class="section-sub">Evidence types and governance for responsible interpretation.</p><div class="list" id="sources"></div></section>
-    </main>
+      <div id="domainGrid" class="domain-grid"></div>
+      <div class="onboarding-actions"><button class="primary-btn" onclick="continueToAccess()">Continue to access type →</button></div>
+    </section>
   </div>
-  <dialog class="chat" id="copilot" aria-labelledby="chatTitle"><div class="chat-head"><div><h2 id="chatTitle">MedTech 360 Copilot</h2><p class="persona" id="chatPersona"></p></div><button class="btn alt" type="button" id="closeCopilot" aria-label="Close Copilot">Close</button></div><div class="chatlog" id="chatlog" role="log" aria-live="polite" aria-label="Copilot conversation"></div><div class="chat-bottom"><form class="composer" id="chatForm"><label class="visually-hidden" for="q">Ask a strategic question</label><input id="q" placeholder="Ask a strategic question..." autocomplete="off"><button class="btn" type="submit">Ask</button></form><p class="notice">Prototype chatbot: local demonstration logic only. Production use requires an approved enterprise LLM/RAG backend.</p></div></dialog>
-</div>
-<script>
-const state={role:null,domain:null,access:null};
-const roles=[
-["Executive Leadership Team","Enterprise outlook, strategic signals, portfolio health, investment priorities and risks."],
-["Product & Portfolio Management Team","Market opportunity, competitor portfolios, VOC, feature strategy and product roadmap."],
-["Marketing, Branding & Commercial Excellence Team","Positioning, messaging, segmentation, pricing, reimbursement intelligence, GTM and sales excellence."],
-["Strategy & Business Development Team","Market entry, partnerships, M&A, commercial diligence, adjacency and scenario planning."],
-["Medical & Clinical Affairs / R&D & Innovation Team","Disease landscape, clinical workflow, KOL insights, product requirements and innovation priorities."]
-];
-const domains=[
-["Immunodiagnostics","Autoimmunity & Allergy"],
-["Diabetes Monitoring & Blood Glucose Monitoring","CGM, BGM, connected monitoring and patient workflows"],
-["Eye Health","Ophthalmology & Optometry"],
-["Orthopedics & Sports Medicine","Joint reconstruction, sports medicine, trauma and enabling technologies"],
-["Advanced Wound Management","NPWT, dressings, skin substitutes and wound-care workflows"],
-["Clinical Laboratory Services","Testing networks, diagnostics, lab operations and digital services"]
-];
-const access=[["Hub Owner","Manage workspace configuration, content and collaboration."],["Contributor","Add research, insights, annotations and project materials."],["Viewer","Consume intelligence, dashboards and approved outputs."]];
-const roleModules={
-"Executive Leadership Team":[
-["Executive Market Outlook",["Market size, growth & forecast","Segment/geography evolution","Strategic signals & trend radar","Risk & opportunity dashboard"]],
-["Customer & Clinical Pulse",["Major needs & pain points","Expert perspectives","Workflow trends","Survey highlights & unmet needs"]],
-["Portfolio & Innovation",["Portfolio health","Differentiation & gaps","Innovation priorities","Pipeline / roadmap view"]],
-["Commercial Performance",["Priority segments & channels","Pricing pressure & premium opportunities","Reimbursement signals","Launch/adoption tracking"]],
-["Growth & Corporate Strategy",["Growth priorities","Invest / maintain / rationalize","Partnership & M&A pipeline","Scenario and investment prioritization"]]
-],
-"Product & Portfolio Management Team":[
-["Market & Product Landscape",["Opportunity sizing","Category & technology landscape","Competitor portfolio intelligence","Product benchmarking"]],
-["VOC & Research",["Needs and switching drivers","Customer segmentation","Workflow & journey","Concept / feature / usability research"]],
-["Product Strategy",["Target use cases","Positioning & reasons to believe","Feature strategy","Roadmap & portfolio architecture"]],
-["Commercial Feasibility",["Competitive pricing","WTP / price-feature trade-offs","Launch readiness","Packaging & bundling"]],
-["Portfolio Growth",["Gap analysis","New product opportunities","Adjacency assessment","Build / buy / partner"]]
-],
-"Marketing, Branding & Commercial Excellence Team":[
-["Market & Brand Intelligence",["Customer / market landscape","Competitive positioning","Messaging & claims benchmarking","Share of voice & channel landscape"]],
-["Customer & Brand Insights",["Segmentation & personas","VOC & customer journey","Brand research","Message / concept testing"]],
-["Positioning & Experience",["Positioning strategy","Value proposition","Messaging architecture","Customer experience strategy"]],
-["Pricing & Commercial Excellence",["Pricing strategy support","Reimbursement intelligence","GTM & channel strategy","Sales enablement & key accounts"]],
-["Commercial Growth",["Growth segments & channels","Brand expansion","Geographic readiness","Investment prioritization & roadmap"]]
-],
-"Strategy & Business Development Team":[
-["Market & Ecosystem",["Market & competitive landscape","Industry / ecosystem mapping","Value chain assessment","Startup & strategic signal monitoring"]],
-["Future Demand & Unmet Need",["Unmet need assessment","Customer transformation","Future workflow / care environment","Adoption drivers & barriers"]],
-["Capability & Strategic Fit",["Capability assessment","Portfolio/product fit","Innovation opportunity","Build / buy / partner"]],
-["Commercial Models & Diligence",["Pricing / commercial benchmarking","Revenue models","Channel models","Commercial due diligence"]],
-["Growth, M&A & Partnerships",["Growth & market entry","Portfolio strategy","Target screening","Partnership strategy & synergy assessment"]]
-],
-"Medical & Clinical Affairs / R&D & Innovation Team":[
-["Clinical & Scientific Landscape",["Disease / condition landscape","Diagnostic / treatment pathways","Guidelines & practice trends","Scientific / publication scan"]],
-["Clinical & Customer Research",["KOL / HCP interviews","Workflow & patient journey","Clinical unmet needs","Usability & survey research"]],
-["Product & R&D Strategy",["Clinical product requirements","Concept assessment","Clinical differentiation","Feature prioritization"]],
-["Adoption & Value Evidence",["Clinical/customer value story","Adoption barriers","Reimbursement awareness","Education & launch research"]],
-["Innovation & Future Practice",["New use-case assessment","Clinical adjacencies","Technology scouting","R&D / innovation roadmap inputs"]]
-]};
+</section>
 
-const domainResearch={
-"Immunodiagnostics":[
-["Regulatory lens","FDA regulates in vitro diagnostic products, providing the core U.S. framework for tests used in disease detection and related clinical decisions.","FDA"],
-["Customer lens","Allergy and autoimmune testing decisions depend heavily on clinical context, assay performance, workflow integration, and guideline-aligned interpretation.","Public clinical practice sources"],
-["Opportunity lens","Connected lab workflows, assay menu breadth, automation, decision support and differentiated evidence are strong dashboard themes.","Research synthesis"]
-],
-"Diabetes Monitoring & Blood Glucose Monitoring":[
-["Regulatory signal","FDA authorized the first over-the-counter continuous glucose monitor in 2024, broadening access beyond prescription-only pathways.","FDA"],
-["Population signal","CDC’s 2026 National Diabetes Statistics Report provides current U.S. diabetes burden and surveillance context.","CDC"],
-["Opportunity lens","OTC CGM, interoperability, adherence, insights, affordability and channel strategy are central market themes.","Research synthesis"]
-],
-"Eye Health":[
-["Disease surveillance","The National Eye Institute provides data and statistics across major eye conditions and vision impairment.","NEI"],
-["Care model lens","Ophthalmology and optometry span disease management, imaging, diagnostics, vision correction and longitudinal monitoring.","Public health & clinical sources"],
-["Opportunity lens","Imaging AI, remote monitoring, workflow efficiency and earlier detection are important innovation themes.","Research synthesis"]
-],
-"Orthopedics & Sports Medicine":[
-["Registry signal","AAOS publishes American Joint Replacement Registry reporting that supports evidence on arthroplasty practice and outcomes.","AAOS"],
-["Technology lens","Robotics, navigation, digital planning and patient-specific workflows increasingly shape competitive differentiation.","Research synthesis"],
-["Opportunity lens","Portfolio breadth, enabling technology, surgeon workflow and ASC migration are strong strategy themes.","Research synthesis"]
-],
-"Advanced Wound Management":[
-["Policy signal","CMS finalized major 2026 payment policy changes for skin substitutes under the Physician Fee Schedule.","CMS"],
-["Workflow lens","Wound care spans advanced dressings, NPWT, biologic/skin substitute products, offloading, monitoring and multidisciplinary care.","Public clinical sources"],
-["Opportunity lens","Evidence differentiation, site-of-care economics, reimbursement changes and digital wound assessment deserve active monitoring.","Research synthesis"]
-],
-"Clinical Laboratory Services":[
-["Payment framework","CMS maintains the Clinical Laboratory Fee Schedule as a central U.S. Medicare payment framework for clinical diagnostic laboratory tests.","CMS"],
-["Operating lens","Lab services compete on test menu, access, logistics, TAT, connectivity, analytics and customer experience.","Industry synthesis"],
-["Opportunity lens","Advanced diagnostics, digital ordering/results, AI-enabled decision support and lab stewardship are key strategic themes.","Research synthesis"]
-]
-};
+<section id="accessScreen" class="role-screen hidden">
+  <div class="role-top">
+    <button class="secondary-btn" onclick="goBackToDomain()">← Back</button>
+    <div class="ev-logo">MedTech 360 <span>Hub</span></div>
+    <button class="secondary-btn" onclick="logout()">Sign out</button>
+  </div>
+  <div class="role-wrap onboarding-wrap">
+    <div class="onboarding-steps" aria-label="Onboarding progress">
+      <span class="done">1</span><i></i><span class="done">2</span><i></i><span class="done">3</span><i></i><span class="active">4</span>
+      <small>Sign in</small><small>Business role</small><small>Domain</small><small>Access type</small>
+    </div>
+    <div class="role-title">
+      <div class="kicker">Set workspace permissions</div>
+      <h1>How will you use MedTech 360?</h1>
+      <p>Access type controls the actions available in the workspace. Your selected business role and domain continue to determine the content you see.</p>
+    </div>
+    <div class="role-grid access-role-grid">
+      <article class="role-card"><div class="role-icon">HO</div><h3>Hub Owner</h3><p>Govern the workspace, curate intelligence priorities, manage taxonomy and shape how teams consume MedTech intelligence.</p><ul><li>Manage workspace configuration</li><li>Prioritize modules & signals</li><li>Govern users and content</li></ul><button onclick="chooseAccessType('Hub Owner')">Enter as Hub Owner</button></article>
+      <article class="role-card"><div class="role-icon">CO</div><h3>Contributor</h3><p>Add intelligence, research outputs, expert findings, decision context and commentary to shared workstreams.</p><ul><li>Add and tag intelligence</li><li>Upload research outputs</li><li>Create commentary & actions</li></ul><button onclick="chooseAccessType('Contributor')">Enter as Contributor</button></article>
+      <article class="role-card"><div class="role-icon">VI</div><h3>Viewer</h3><p>Consume approved evidence, dashboards, reports, market signals and role-tailored decision views in read-only mode.</p><ul><li>Explore approved insights</li><li>Filter by domain & evidence</li><li>Export prototype snapshots</li></ul><button onclick="chooseAccessType('Viewer')">Enter as Viewer</button></article>
+    </div>
+  </div>
+</section>
 
-
-const byId=id=>document.getElementById(id);
-const stages=["auth","role","domain","access","app"];
-const workstreamTags=["Secondary + CI","Primary + secondary","Synthesis","Commercial research","Strategy synthesis"];
-let currentView="overview";
-const welcome="Ask me about this dashboard. I’ll frame answers for your selected role and domain, using the prototype’s research and clearly flagging illustrative demo values.";
-function mountChoices(id,items,key){
- const root=byId(id);
- items.forEach((item,i)=>{
-  const label=document.createElement("label");label.className="choice";
-  const radio=document.createElement("input");radio.type="radio";radio.name=key;radio.value=item[0];
-  const copy=document.createElement("span");const title=document.createElement("b");title.textContent=item[0];
-  const desc=document.createElement("span");desc.className="description";desc.textContent=item[1];copy.append(title,desc);label.append(radio,copy);root.append(label);
-  radio.addEventListener("change",()=>{state[key]=items[i][0];byId(key+"Continue").disabled=false;});
- });
-}
-mountChoices("roles",roles,"role");mountChoices("domains",domains,"domain");mountChoices("accesses",access,"access");
-function showLogin(id,btn){
- byId("sso").classList.toggle("hidden",id!=="sso");byId("pwd").classList.toggle("hidden",id!=="pwd");
- document.querySelectorAll(".tabbtn").forEach(x=>{x.classList.toggle("active",x===btn);x.setAttribute("aria-pressed",String(x===btn));});
-}
-function go(id){
- if(!stages.includes(id))return;
- if(byId("copilot").open)byId("copilot").close();
- stages.forEach(x=>byId(x).classList.toggle("hidden",x!==id));
- byId("onboard").classList.toggle("hidden",id==="app");byId("skipLink").hidden=id!=="app";
- Array.from(byId("steps").children).forEach((li,i)=>{const index=stages.indexOf(id);li.classList.toggle("done",i<index);if(i===index)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");});
- byId("demoEmail").value="";byId("demoPassword").value="";
- window.scrollTo({top:0,behavior:"instant"});
- const target=id==="app"?byId("pageTitle"):byId(id+"Title");if(target)target.focus({preventScroll:true});
-}
-function nextFrom(key,to){if(state[key])go(to);}
-function launch(){if(!state.role||!state.domain||!state.access)return;render();go("app");}
-function appendBubble(kind,value){const bubble=document.createElement("div");bubble.className="bubble "+kind;bubble.textContent=value;byId("chatlog").append(bubble);}
-function render(){
- byId("ctxRole").textContent=state.role;byId("ctxDomain").textContent=state.domain;byId("ctxAccess").textContent=state.access;
- byId("heroTitle").textContent=state.domain+" intelligence";
- const rdesc=roles.find(x=>x[0]===state.role)[1];
- byId("heroText").textContent=rdesc+" The workspace prioritizes insights that can be consumed and acted upon without exposing irrelevant functional detail.";
- const lensMap={"Executive Leadership Team":["Strategic clarity","Enterprise risk, opportunity and investment priorities"],"Product & Portfolio Management Team":["Portfolio choices","Evidence-led product, feature and roadmap decisions"],"Marketing, Branding & Commercial Excellence Team":["Commercial impact","Positioning, price, channel and account action"],"Strategy & Business Development Team":["Growth options","Markets, partnerships, M&A and strategic fit"],"Medical & Clinical Affairs / R&D & Innovation Team":["Clinical innovation","Unmet needs, evidence and future product requirements"]};
- byId("lens").textContent=lensMap[state.role][0];byId("lensSub").textContent=lensMap[state.role][1];
- byId("chatPersona").textContent=state.role+" · "+state.domain;
- byId("chatlog").replaceChildren();appendBubble("bot",welcome);byId("q").value="";
- const ks=[["Priority signals","12","Current demo watchlist"],["Research modules","5","Role-specific workstreams"],["Evidence sources","6+","Public-source layer"],["Opportunity index","78/100","Illustrative demo score"]];
- byId("kpis").replaceChildren();
- ks.forEach(k=>{const card=document.createElement("div");card.className="card kpi";const label=document.createElement("span");label.className="metric-label";label.textContent=k[0];const metric=document.createElement("b");metric.textContent=k[1];const note=document.createElement("small");note.textContent=k[2];card.append(label,metric,note);byId("kpis").append(card);});
- byId("roleNav").replaceChildren();byId("workstreams").replaceChildren();
- roleModules[state.role].forEach((w,i)=>{
-  const nav=document.createElement("button");nav.type="button";nav.className="navitem";nav.dataset.view="workstream-"+i;
-  const icon=document.createElement("span");icon.className="navicon";icon.setAttribute("aria-hidden","true");icon.textContent=String(i+1);nav.append(icon,document.createTextNode(w[0]));byId("roleNav").append(nav);
-  const card=document.createElement("article");card.className="card ws";const h=document.createElement("h4");h.textContent=w[0];const list=document.createElement("ul");
-  w[1].forEach(topic=>{const li=document.createElement("li");li.textContent=topic;list.append(li);});
-  const footer=document.createElement("div");footer.className="ws-footer";const tag=document.createElement("span");tag.className="tag";tag.textContent=workstreamTags[i];
-  const open=document.createElement("button");open.type="button";open.className="text-button";open.textContent="Explore →";open.setAttribute("aria-label","Explore "+w[0]);open.addEventListener("click",()=>showView("workstream-"+i));
-  footer.append(tag,open);card.append(h,list,footer);byId("workstreams").append(card);
- });
- const vals=[62,76,69,84,71,79],labs=["Market","Customer","Product","Commercial","Growth","Digital"];
- byId("chart").replaceChildren();
- vals.forEach((v,i)=>{const row=document.createElement("div");row.className="bar-row";const label=document.createElement("span");label.className="bar-label";label.textContent=labs[i];const track=document.createElement("div");track.className="track";track.setAttribute("aria-hidden","true");const bar=document.createElement("div");bar.className="bar";bar.style.width=v+"%";track.append(bar);const value=document.createElement("span");value.className="bar-value";value.textContent=String(v);row.append(label,track,value);byId("chart").append(row);});
- const sig=domainResearch[state.domain];
- renderItems(byId("signals"),sig);
- renderItems(byId("sources"),[
- ["Secondary research layer","FDA, CDC, CMS, NEI, AAOS and other authoritative public sources feed market, regulatory, clinical, reimbursement and technology signals."],
- ["Primary research layer","Expert interviews, customer interviews, KOL discussions and surveys feed needs, workflow, perception, adoption, preference, concept and value insights."],
- ["Demo-data governance","Indices and unsourced numeric dashboard values are explicitly illustrative. Production deployment should attach source lineage, project/date metadata and confidence."]
- ]);
- showView("overview",false);
-}
-function renderItems(container,items){
- container.replaceChildren();
- items.forEach(s=>{const card=document.createElement("article");card.className="item";const title=document.createElement("b");title.textContent=s[0];const p=document.createElement("p");p.textContent=s[1];card.append(title,p);if(s[2]){const src=document.createElement("div");src.className="src";src.textContent="Source: "+s[2];card.append(src);}container.append(card);});
-}
-function showView(view,focus=true){
- const match=/^workstream-([0-4])$/.exec(view);const detail=match?roleModules[state.role][Number(match[1])]:null;
- const pages={overview:["Executive snapshot","Your role-specific intelligence at a glance."],signals:["Signals & alerts","Review the existing public-source and synthesized research signals for your selected domain."],pulse:["Opportunity pulse","Explore the illustrative opportunity index across decision areas."],evidence:["Research & evidence","Review the evidence layers and prototype data-governance guidance."]};
- if(!detail&&!pages[view])return;
- currentView=view;
- const overview=view==="overview";
- const title=detail?detail[0]:pages[view][0];
- byId("pageTitle").textContent=title;byId("pageDescription").textContent=detail?"Research scope and related domain context for "+state.role+".":pages[view][1];
- byId("breadcrumb").textContent="Workspace / "+(overview?"Overview":detail?"Role workstreams / "+title:title);
- byId("backOverview").classList.toggle("hidden",overview);
- ["hero","kpis","architecture"].forEach(id=>byId(id).classList.toggle("hidden",!overview));
- byId("detail").classList.toggle("hidden",!detail);
- if(detail){byId("detailTitle").textContent="Research topics";byId("detailDescription").textContent="Defined workstream scope • "+workstreamTags[Number(match[1])]+". These topics describe intended coverage, not completed research.";byId("detailTopics").replaceChildren();detail[1].forEach((topic,i)=>{const card=document.createElement("article");card.className="detail-card";const num=document.createElement("p");num.className="eyebrow";num.textContent="Topic "+(i+1);const heading=document.createElement("h4");heading.textContent=topic;card.append(num,heading);byId("detailTopics").append(card);});}
- const showPulse=overview||view==="pulse";const showSignals=overview||view==="signals"||!!detail;
- byId("insights").classList.toggle("hidden",!showPulse&&!showSignals);
- byId("insights").classList.toggle("grid2",showPulse&&showSignals);
- byId("pulsePanel").classList.toggle("hidden",!showPulse);byId("signalsPanel").classList.toggle("hidden",!showSignals);
- byId("evidence").classList.toggle("hidden",!(overview||view==="evidence"||!!detail));
- document.querySelectorAll(".navitem").forEach(b=>{if(b.dataset.view===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
- setNav(false);
- if(focus){const main=byId("mainContent");main.classList.remove("view-enter");void main.offsetWidth;main.classList.add("view-enter");window.scrollTo({top:0,behavior:"instant"});byId("pageTitle").focus({preventScroll:true});}
-}
-function setNav(open){document.querySelector(".sidebar").classList.toggle("expanded",open);byId("navToggle").setAttribute("aria-expanded",String(open));}
-byId("navToggle").addEventListener("click",()=>setNav(byId("navToggle").getAttribute("aria-expanded")!=="true"));
-byId("navContents").addEventListener("click",e=>{const btn=e.target.closest("button[data-view]");if(btn)showView(btn.dataset.view);});
-byId("backOverview").addEventListener("click",()=>showView("overview"));
-byId("openCopilot").addEventListener("click",()=>{const dialog=byId("copilot");if(!dialog.open){dialog.showModal();byId("q").focus();}});
-byId("closeCopilot").addEventListener("click",()=>byId("copilot").close());
-byId("copilot").addEventListener("close",()=>{if(!byId("app").classList.contains("hidden"))byId("openCopilot").focus();});
-byId("chatForm").addEventListener("submit",e=>{e.preventDefault();ask();});
-function ask(){
- const q=byId("q");if(!q.value.trim())return;appendBubble("user",q.value.trim());
- let ans="For "+state.role+", I would frame this around ";
- if(state.role.includes("Executive"))ans+="enterprise implications, key risks, opportunity magnitude, portfolio choices and decisions requiring leadership attention.";
- else if(state.role.includes("Product"))ans+="market need, competitor product gaps, customer evidence, feature trade-offs and roadmap implications.";
- else if(state.role.includes("Marketing"))ans+="segment needs, positioning, message proof points, price/reimbursement signals, channels and commercial action.";
- else if(state.role.includes("Strategy"))ans+="market attractiveness, ecosystem structure, partner/M&A options, strategic fit, diligence risks and growth scenarios.";
- else ans+="clinical need, workflow, evidence, HCP/KOL perspectives, adoption barriers and R&D implications.";
- ans+=" I would keep the analysis specific to "+state.domain+" and distinguish sourced facts from illustrative prototype values.";
- appendBubble("bot",ans);q.value="";byId("chatlog").scrollTop=byId("chatlog").scrollHeight;
-}
-</script>
+<section id="appScreen" class="app hidden">
+  <aside class="sidebar" id="hubSidebar" aria-label="Workspace navigation">
+    <div class="side-brand"><div class="ev-logo">MedTech 360 <span>Hub</span></div><small>MedTech 360 Intelligence Hub</small></div>
+    <div class="workspace-pill">Workspace lens<strong id="sideBusinessRole">Executive Leadership Team</strong><span id="sideDomain">Immunodiagnostics</span><em id="sideAccessType">Viewer access</em></div>
+    <div class="nav-label">Decision intelligence</div>
+    <button id="navExecutive" class="nav-btn active" onclick="navigate('executive')"><span class="nav-ico">EH</span><span>MY HUB</span></button>
+    <button class="nav-btn hub-route" data-hub-route="insights" onclick="navigate('insights')"><span class="nav-ico">AI</span><span>Insights Engine</span></button>
+    <button class="nav-btn hub-route" data-hub-route="decisions" onclick="navigate('decisions')"><span class="nav-ico">DO</span><span>Decisions &amp; Opportunities</span></button>
+    <div id="hubPriorityNav"></div><div class="nav-label">Market &amp; competition</div>
+    <button id="navIndustry" class="nav-btn" onclick="navigate('industry')"><span class="nav-ico">IO</span><span>Industry Overview</span></button>
+    <button class="nav-btn hub-route" data-hub-route="control" onclick="navigate('control')"><span class="nav-ico">CC</span><span>Control Center</span></button>
+    <button id="navCi" class="nav-parent" onclick="openSegment('ci')"><span class="nav-ico">CI</span><span>Competitive Intelligence</span><span class="chev">›</span></button>
+    <div id="ciSubmenu" class="submenu"></div>
+    <div class="nav-label">Customer &amp; research</div><button id="navPmr" class="nav-parent" onclick="openSegment('pmr')"><span class="nav-ico">PM</span><span>Primary Market Research</span><span class="chev">›</span></button>
+    <div id="pmrSubmenu" class="submenu"></div>
+    <div class="nav-label">Research delivery &amp; governance</div>
+    <button class="nav-btn hub-route" data-hub-route="projects" onclick="navigate('projects')"><span class="nav-ico">PT</span><span>Project Tracker</span></button>
+    <button class="nav-btn hub-route" data-hub-route="reports" onclick="navigate('reports')"><span class="nav-ico">RD</span><span>Reports &amp; Deliverables</span></button>
+    <button id="navRepository" class="nav-btn" onclick="navigate('repository')"><span class="nav-ico">KR</span><span>Knowledge Repository</span></button>
+    <button class="nav-btn hub-route" data-hub-route="methodology" onclick="navigate('methodology')"><span class="nav-ico">MA</span><span>Methodology &amp; Audit</span></button><div class="sidebar-bottom"><button onclick="logout()">Log out of MedTech 360</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left"><button class="secondary-btn hub-menu" id="hubMenu" aria-controls="hubSidebar" aria-expanded="false" onclick="hubToggleMenu()">Menu</button>
+        <div class="crumb"><small id="breadcrumbSmall">MedTech 360 / Executive Hub</small><strong id="breadcrumbTitle">Daily decision center</strong></div>
+      </div>
+      <div class="top-actions">
+        <select id="topDomainSelect" class="top-domain" onchange="switchDomain(this.value)"></select>
+        <div class="search-box"><input id="globalSearch" aria-label="Search intelligence" onkeydown="if(event.key==='Enter')runGlobalSearch()" placeholder="Search evidence, companies, topics..." /><button type="button" onclick="runGlobalSearch()" aria-label="Search">Go</button></div>
+        <button class="secondary-btn" onclick="hubChangeContext()">Change context</button><button id="accessActionBtn" class="access-action-btn" onclick="handleAccessAction()">Read-only mode</button><button class="logout-btn" onclick="logout()">Log out</button>
+        <div class="avatar" id="avatarLabel">AB</div>
+      </div>
+    </header>
+    <div class="research-refresh-bar"  aria-label="Public intelligence freshness"><span><strong>Last refreshed:</strong> <time id="medtechLastRefreshed">Not verified</time></span><span >Public-source intelligence · historical and illustrative data retain their reference periods</span></div>
+    <div class="hub-data-notice">Public-source snapshot and illustrative PMR / market-model data are distinct. No client-confidential project files are hosted here.</div><div id="pageContent" class="page" tabindex="-1"></div>
+  </main>
+</section>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="data-base.js?v=20261203hub1"></script>
+<script src="data-domains-1.js?v=20261203hub1"></script>
+<script src="data-domains-2.js?v=20261203hub1"></script>
+<script src="data-domains-3.js?v=20261203hub1"></script>
+<script src="data-evidence.js?v=20261203hub1"></script>
+<script src="data-enrichment.js?v=20261203hub1"></script>
+<script src="data-executive.js?v=20261203hub1"></script>
+<script src="data-executive-strategy.js?v=20261203hub1"></script>
+<script src="data-executive-daily.js?v=20261203hub1"></script>
+<script src="data-ci.js?v=20261203hub1"></script>
+<script src="data-pmr.js?v=20261203hub1"></script>
+<script src="data-pmr-demo.js?v=20261203hub1"></script>
+<script src="data-pmr-demo-v2.js?v=20261203hub1"></script>
+<script src="data-pageviews.js?v=20261203hub1"></script>
+<script src="data-company-profiles-1.js?v=20261203hub1"></script>
+<script src="data-company-profiles-2.js?v=20261203hub1"></script>
+<script src="data-company-profiles-3.js?v=20261203hub1"></script>
+<script src="data-company-profiles-4.js?v=20261203hub1"></script>
+<script src="data-ci-intelligence.js?v=20261203hub1"></script>
+<script src="data-ci-intelligence-extra.js?v=20261203hub1"></script>
+<script src="data-ci-intelligence-more-1.js?v=20261203hub1"></script>
+<script src="data-ci-intelligence-more-2.js?v=20261203hub1"></script>
+<script src="data-research-refresh-20261202.js?v=20261203hub1"></script>
+<script src="app-core.js?v=20261203hub1"></script>
+<script src="app-executive.js?v=20261203hub1"></script>
+<script src="app-executive-hub.js?v=20261203hub1"></script>
+<script src="app-company-profiles.js?v=20261203hub1"></script>
+<script src="app-ci-intelligence.js?v=20261203hub1"></script>
+<script src="app-ci-intelligence-v2.js?v=20261203hub1"></script>
+<script src="app-pmr-intelligence.js?v=20261203hub1"></script>
+<script src="app-pmr-intelligence-v2.js?v=20261203hub1"></script>
+<script src="app-knowledge-repository.js?v=20261203hub1"></script>
+<script src="app-subpages.js?v=20261203hub1"></script>
+<script src="app-hub.js?v=20261203hub1"></script>
 </body>
 </html>

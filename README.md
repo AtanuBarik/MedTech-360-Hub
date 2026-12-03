@@ -1,33 +1,16 @@
 # MedTech 360 Hub
 
-A role-aware MedTech intelligence and decision-support prototype for Evalueserve client demonstrations.
+A public, static MedTech intelligence prototype. The research content is imported from [MedTech-360](https://github.com/AtanuBarik/MedTech-360/tree/68c0870f28d35daaf12ceff0b545763d8779115e); the role-aware workspace design is adapted from [Quest Intelligence 360](https://github.com/AtanuBarik/quest-intelligence-360/tree/00a187dd1aa3cc8563a4686a44a5ac9b008bdfa1).
 
-## Experience flow
-
-1. **Login** — Enterprise SSO or username/password demo entry
-2. **Role** — Executive Leadership; Product & Portfolio; Marketing, Branding & Commercial Excellence; Strategy & Business Development; Medical & Clinical Affairs / R&D & Innovation
-3. **Domain** — Immunodiagnostics; Diabetes Monitoring & Blood Glucose Monitoring; Eye Health; Orthopedics & Sports Medicine; Advanced Wound Management; Clinical Laboratory Services
-4. **Access** — Hub Owner, Contributor, Viewer
-5. **Dashboard** — Role- and domain-aware intelligence modules plus an embedded AI copilot prototype
-
-## Five intelligence workstreams
-
-- Market & Competitive Intelligence
-- Customer, Clinical & Research Insights
-- Product & Innovation Strategy
-- Pricing, Reimbursement & Commercial Excellence
-- Growth, Portfolio & Corporate Strategy
-
-The workstream taxonomy is tailored by client role. The prototype also adds policy/regulatory signal monitoring, digital/AI opportunity themes, ecosystem/partner views, and action-oriented signal cards where relevant.
-
-## Research grounding
-
-The prototype includes selected public-source signals from FDA, CDC, National Eye Institute, AAOS and CMS. Any dashboard score, opportunity index, trend score or other value marked **Illustrative** is demo-only and should be replaced by project research before client use.
-
-## Security note
-
-This repository is a static front-end prototype. The SSO and username/password screens demonstrate the desired UX only; they do **not** implement production authentication or authorization. Production deployment should connect to an enterprise identity provider (for example Microsoft Entra ID / Okta / Google Cloud Identity) and enforce access controls server-side.
+## Experience
+- Demo login → five MedTech business roles → six therapy domains → Hub Owner, Contributor, Viewer.
+- MY HUB, role-priority shortcuts, Insights Engine, Decisions & Opportunities, Control Center, Industry Overview, complete Competitive Intelligence and Primary Market Research modules, Project Tracker, Reports & Deliverables, Knowledge Repository, Methodology & Audit.
+- Navy/teal visual system with 14–16px minimum normal-text styles, responsive navigation, focus states, reduced-motion transitions, session context, search, filtered evidence and CSV downloads.
+- Original 23 data files are imported unchanged, including public-source refresh cutoff 2026-12-03 and its original timestamp. Historical metrics retain their reference periods. This is a snapshot import, not a new internet research refresh.
+- Original CI/PMR renderers are retained. The Insights Engine is local deterministic keyword retrieval, not a live LLM or RAG backend. Public records are separated from analyst synthesis and synthetic PMR. The demo PMR reports, project counts, quotes and samples are not actual client research.
 
 ## Run
+Open the published [Hub](https://atanubarik.github.io/MedTech-360-Hub/) or serve locally using `python -m http.server 8000`. Demo login is displayed on the login page; SSO is simulated. Do not enter real credentials, confidential files, or client information. Viewer controls are browser-side only; real authentication, authorization, secure ingestion, integrations, collaboration, notifications and audit require a governed backend. Quest client data and its credentials are not copied.
 
-Open `index.html` directly, or enable GitHub Pages for the repository and publish from the `main` branch.
+## Deployment
+The existing GitHub Pages workflow publishes main. Research data and UI assets are self-contained in this repository, not fetched from the reference repositories at runtime. See Methodology & Audit for source lineage. The Hub uses the original source research timestamp rather than falsely reporting the import as an independent data refresh.
