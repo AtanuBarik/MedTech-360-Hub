@@ -18,9 +18,10 @@ const server=http.createServer((req,res)=>{
   page.on('pageerror',e=>errors.push('Domain '+i+': '+e.message));
   await page.route('**/*',route=>route.request().url().startsWith(url)?route.continue():route.abort());
   await page.goto(url,{waitUntil:'domcontentloaded'});
+  assert.ok(await page.locator('#loginScreen .auth-panel').isVisible());assert.ok(await page.locator('#loginScreen .auth-visual').isVisible());assert.equal(await page.locator('#loginScreen .journey-steps').count(),0);assert.ok(await page.locator('#loginScreen .sso-btn').isVisible());assert.equal(await page.locator('#loginScreen .primary-btn').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 110, 112)');
   await page.locator('#hubName').fill('Research User '+i);
   await page.locator('#email').fill('workspace@evalueserve.com');await page.locator('#password').fill('MedTech360');
-  await page.locator('#loginScreen .primary-btn').click();
+  if(i===5)await page.locator('#loginScreen .sso-btn').click();else await page.locator('#loginScreen .primary-btn').click();
   await page.locator('#roleScreen').waitFor();
   assert.ok(await page.locator('#roleScreen .journey-steps').isVisible());
   const roles=page.locator('.business-role-card');assert.equal(await roles.count(),5);
