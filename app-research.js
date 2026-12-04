@@ -55,9 +55,9 @@ const oldHome=renderExecutiveHub;renderExecutiveHub=function(){
 };
 window.hubResearchEvidence=function(){
  const x=d();if(!x)return [];
- const out=[x.interim,...x.facts].map(f=>({title:f.title,detail:f.value+" — "+f.detail,date:f.date,url:f.url,source:f.kind,company:x.company,layer:"Public sources"}));
- x.history.forEach(s=>s.values.forEach(v=>out.push({title:s.title+" — FY"+v.year,detail:num(v.value)+" "+s.unit+". "+s.scope,date:"FY"+v.year,url:v.url,company:x.company,source:"Reported annual financial disclosure",layer:"Public sources"})));
- Object.entries(x.modules).forEach(([id,m])=>{if(!window.hubIsOverall?.()&&typeof window.hubScopeAllows==="function"&&!window.hubScopeAllows(["voc","expert-interviews","quant-surveys"].includes(id)?"pmr":"ci",id))return;out.push({title:names[id]+": "+m.insight,detail:m.analysis+" Next: "+m.next,date:pack.checkedDate,url:m.source,source:"Analyst synthesis / proposed research",layer:"Analyst synthesis"})});
+ const out=[x.interim,...x.facts].map(f=>({govRoute:"industry",title:f.title,detail:f.value+" — "+f.detail,date:f.date,url:f.url,source:f.kind,company:x.company,layer:"Public sources"}));
+ x.history.forEach(s=>s.values.forEach(v=>out.push({govRoute:"industry",title:s.title+" — FY"+v.year,detail:num(v.value)+" "+s.unit+". "+s.scope,date:"FY"+v.year,url:v.url,company:x.company,source:"Reported annual financial disclosure",layer:"Public sources"})));
+ Object.entries(x.modules).forEach(([id,m])=>{if(!window.hubIsOverall?.()&&typeof window.hubScopeAllows==="function"&&!window.hubScopeAllows(["voc","expert-interviews","quant-surveys"].includes(id)?"pmr":"ci",id))return;out.push({govRoute:(["voc","expert-interviews","quant-surveys"].includes(id)?"pmr/":"ci/")+id,title:names[id]+": "+m.insight,detail:m.analysis+" Next: "+m.next,date:pack.checkedDate,url:m.source,source:"Analyst synthesis / proposed research",layer:"Analyst synthesis"})});
  return out;
 };
 window.hubResearchProjectAgenda=function(){

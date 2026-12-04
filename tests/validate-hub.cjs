@@ -5,8 +5,8 @@ const {execFileSync}=require('node:child_process');
 const html=fs.readFileSync('index.html','utf8');
 const scripts=[...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(x=>x[1]);
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"?]+)(?:\?[^"]*)?"/g)].map(x=>x[1]);
-assert.equal(scripts.length,41);
-assert.equal(styles.length,7);
+assert.equal(scripts.length,43);
+assert.equal(styles.length,8);
 for(const p of [...scripts,...styles])assert.ok(fs.existsSync(p),p);
 for(const p of scripts)execFileSync(process.execPath,['--check',p],{stdio:'inherit'});
 const ctx=vm.createContext({console});
@@ -22,7 +22,7 @@ for(const [domain,refresh] of Object.entries(ctx.MEDTECH_REFRESH)){
  assert.ok(refresh.signals.length>0,domain+' signals');
  assert.equal(Object.keys(refresh.byRole).length,5,domain+' roles');
 }
-for(const id of ['hubResize','hubCollapse','hubOverall','onboardOverall','loadingScreen','sideUserName','hubExportTiles','contextTeam','contextDomain','contextAccess','hubNextRefresh','hubContentWidth','hubName','hubSidebar','hubMenu','pageContent','medtechLastRefreshed'])assert.ok(html.includes('id="'+id+'"'),id);
+for(const id of ['hubGovernance','hubResize','hubCollapse','hubOverall','onboardOverall','loadingScreen','sideUserName','hubExportTiles','contextTeam','contextDomain','contextAccess','hubNextRefresh','hubContentWidth','hubName','hubSidebar','hubMenu','pageContent','medtechLastRefreshed'])assert.ok(html.includes('id="'+id+'"'),id);
 console.log('Asset presence, JavaScript syntax, data initialization, six-domain/five-role research coverage and UI hooks passed.');
 assert.ok(!html.includes('id="roleDomainSelect"'));assert.ok(html.includes('app-workspace.js'));
 
@@ -36,3 +36,5 @@ for(const e of Object.values(ctx.HUB_CONFERENCES).flat()){assert.ok(e.url.starts
 assert.ok(Number.isFinite(Date.parse(ctx.HUB_REFRESH_META.lastUpdated)));
 assert.equal(ctx.HUB_REFRESH_META.schedule,'Monday 00:00 UTC');
 console.log('Conference, synthetic research and refresh metadata validated.');
+
+require('./governance-model.cjs');

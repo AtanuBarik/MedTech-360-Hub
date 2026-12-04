@@ -7,7 +7,7 @@ const basename=()=>("MedTech-360-"+currentDomain+"-"+currentPage.type+(currentPa
 function download(name,data,mime){const u=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function titleOf(el){return (el.querySelector("h1,h2,h3,h4,.card-title strong,.hub-eyebrow")?.textContent||el.getAttribute("aria-label")||"Selected content").trim().slice(0,130)}
 const cardSelector=".card,.hub-card,.research-fact,.fact-card,.ci-news-card,.ci-conference-card,.repo-doc-card,.qual-case,.hub-research-module,.repository-connectors article,.cp-product-card,.cp-strategy-card,.ci-summary-grid article,.exec-kpis article,.hub-metric-card,.lead-signal,.lead-event,.engine-record,.engine-result-kpis>div,.engine-source";
-const visible=el=>el.getClientRects().length&&getComputedStyle(el).visibility!=="hidden"&&!el.closest("[hidden],.exec-tab-panel:not(.active)");
+const visible=el=>el.getClientRects().length&&getComputedStyle(el).visibility!=="hidden"&&!el.closest("[hidden],.exec-tab-panel:not(.active),[data-gov-hidden],[data-gov-aux-hidden]");
 function nearestTitle(el){
  let prev=el.previousElementSibling;while(prev){if(prev.matches("h1,h2,h3,h4"))return prev.textContent.trim();const h=prev.querySelector("h2,h3,h4");if(h)return h.textContent.trim();prev=prev.previousElementSibling}
  const card=el.closest(cardSelector);return card&&card!==el?titleOf(card):el.closest("section")?.querySelector("h2,h3")?.textContent.trim()||"Dashboard";
@@ -30,7 +30,7 @@ function compactText(el){return (el.innerText||el.textContent||"").split(/\n+/).
 function extract(item,index){
  const el=item.el,root=el._hubExpandedContent||el,c=window.hubCloneTile(root),rows=[],seen=new Set(),charts=[];
  // Independently selectable nested charts/tables/tiles are omitted from a parent tile export.
- c.querySelectorAll("[data-hub-export-id]").forEach(v=>v.remove());
+ c.querySelectorAll("[data-hub-export-id],[data-gov-hidden],[data-gov-aux-hidden],.gov-control").forEach(v=>v.remove());
  const add=(kind,text)=>{text=String(text||"").trim();if(!text)return;const k=kind+"|"+text;if(seen.has(k))return;seen.add(k);rows.push([kind,text])};
  add("Title",item.title);add("Component type",item.kind);add("Section",item.group);add("Domain",currentDomain);add("Team",window.hubIsOverall?.()?"Overall content":currentBusinessRole);add("Evidence status",currentPage.type==="pmr"||currentPage.id==="social-digital"?"Synthetic research metrics / scenarios; linked source context is not an actual observation":"Retain source, scope and analytical limitations shown on this component");
  for(const node of c.querySelectorAll("h2,h3,h4,p,li,summary,.hub-meta,.research-scope,.research-tag")){if(node.closest("table")||node.querySelector("h2,h3,h4,p,li"))continue;add(node.tagName.startsWith("H")?"Heading":"Text",node.textContent)}
