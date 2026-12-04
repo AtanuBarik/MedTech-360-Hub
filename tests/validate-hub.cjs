@@ -5,8 +5,8 @@ const {execFileSync}=require('node:child_process');
 const html=fs.readFileSync('index.html','utf8');
 const scripts=[...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(x=>x[1]);
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"?]+)(?:\?[^"]*)?"/g)].map(x=>x[1]);
-assert.equal(scripts.length,35);
-assert.equal(styles.length,5);
+assert.equal(scripts.length,37);
+assert.equal(styles.length,6);
 for(const p of [...scripts,...styles])assert.ok(fs.existsSync(p),p);
 for(const p of scripts)execFileSync(process.execPath,['--check',p],{stdio:'inherit'});
 const ctx=vm.createContext({console});
@@ -25,3 +25,5 @@ for(const [domain,refresh] of Object.entries(ctx.MEDTECH_REFRESH)){
 for(const id of ['hubResize','hubCollapse','hubOverall','onboardOverall','hubContentWidth','hubName','hubSidebar','hubMenu','pageContent','medtechLastRefreshed'])assert.ok(html.includes('id="'+id+'"'),id);
 console.log('Asset presence, JavaScript syntax, data initialization, six-domain/five-role research coverage and UI hooks passed.');
 assert.ok(!html.includes('id="roleDomainSelect"'));assert.ok(html.includes('app-workspace.js'));
+
+const review=ctx.HUB_RESEARCH_V3;assert.equal(review.checkedDate,'2026-12-04');const domains=Object.values(review.domainData);assert.equal(domains.length,6);assert.equal(domains.flatMap(x=>x.history).length,12);assert.equal(domains.flatMap(x=>x.history).flatMap(s=>s.values).length,58);for(const x of domains){assert.equal(x.roles.length,5);assert.equal(Object.keys(x.modules).length,10);assert.ok(x.interim.url.startsWith('https://'));for(const s of x.history){assert.ok([3,5].includes(s.values.length));for(const v of s.values){assert.ok(Number.isFinite(v.value)&&v.value>=0&&v.url.startsWith('https://'));assert.ok(v.year>=2021&&v.year<=2025)}}for(const m of Object.values(x.modules))assert.ok(m.insight&&m.analysis&&m.next&&m.source.startsWith('https://'));}console.log('Sourced research supplement: 6 domains, 30 role lenses, 60 module analyses, 12 series and 58 observations verified.');
