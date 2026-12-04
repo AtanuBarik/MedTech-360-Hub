@@ -68,6 +68,21 @@ const server=http.createServer((req,res)=>{
    const m=await measure();assert.ok(m.right<=m.left+1&&m.doc<=m.screen+1,t+'/'+id+' layout overflow '+JSON.stringify(m))
   }
   if(i%3===2)assert.ok(await page.locator('input[type=file]').isDisabled());
+
+  // Specialized PMR: all eight research types, every domain, distinct visual grammars and filters.
+  await page.evaluate(()=>navigate('pmr'));await page.locator('.pmr-directory-card').first().waitFor();assert.equal(await page.locator('.pmr-directory-card').count(),11);
+  const specialized=[['csat','.pmr-rating-package'],['nps','.pmr-rating-package'],['brand-switching','.pmr-brand-matrix'],['buying-procurement','.pmr-swimlane'],['adoption-barriers','.pmr-adoption-path'],['concept-testing','.pmr-concept-deck'],['pricing-value','.pmr-value-matrix'],['usability-workflow','.pmr-task-matrix']];
+  for(const [id,visual] of specialized){
+   await page.evaluate(id=>navigate('pmr',id),id);await page.locator(visual).waitFor();assert.equal(await page.locator('.pmr-case-card').count(),3);assert.ok((await page.locator('.pmr-special-tag').innerText()).includes('Synthetic'));
+   await page.locator('#hubFilterDock .pmr-study-filters').waitFor();assert.equal(await page.locator('.pmr-study-table tbody tr').count(),3);
+   const sizes=await measure();assert.ok(sizes.doc<=sizes.screen+1,JSON.stringify(sizes));
+   if(id==='csat'||id==='nps'){const expected=await page.evaluate(id=>{const ratings=HUB_PMR_STUDIES.domainData[currentDomain][id].flatMap(x=>x.state);const value=id==='csat'?100*ratings.filter(x=>x>=4).length/ratings.length:100*(ratings.filter(x=>x>=9).length-ratings.filter(x=>x<=6).length)/ratings.length;return id==='csat'?value.toFixed(1)+'%':(value>0?'+':'')+value.toFixed(1)},id);assert.equal(await page.locator('.pmr-rating-summary>div:first-child>strong').innerText(),expected)}
+   if(id==='csat'&&i===0){await page.locator('[data-pmr-ratings]').click();await page.locator('#hubDetailDialog [data-rating-group]').last().click();await page.locator('#hubDetailDialog [data-rating-case]').first().click();await page.locator('#hubDetailDialog [data-pmr-evidence]').click();assert.ok((await page.locator('#hubDetailDialog h2').innerText()).includes('Evidence and validation'));await page.locator('#hubDetailDialog [data-close]').click()}
+   if(id==='brand-switching'&&i===0){await page.locator('[data-pmr-map]').click();await page.locator('#hubDetailDialog [data-map-case]').first().click();await page.locator('#hubDetailDialog [data-pmr-evidence]').click();await page.locator('#hubDetailDialog [data-close]').click()}
+   if(id==='pricing-value'&&i===0){await page.locator('#hubExportTiles').click();assert.ok(await page.locator('#hubDetailDialog [data-export-kind="Chart / visual"]').count()>0);await page.locator('#hubDetailDialog [data-close]').click()}
+   if(id==='csat'){await page.locator('#hubFilterDock select[name=persona]').selectOption({index:1});await page.waitForFunction(()=>document.querySelectorAll('.pmr-case-card').length===1);await page.locator('#hubFilterDock [data-pmr-reset]').click();await page.waitForFunction(()=>document.querySelectorAll('.pmr-case-card').length===3);}
+  }
+
   await page.evaluate(()=>navigate('ci','product-portfolio'));await page.locator('.ci-product-table').waitFor();
   await page.waitForFunction(()=>document.querySelectorAll('.ci-product-table').length===1);
   if(i%3===0){const handle=page.locator('.ci-product-table .column-handle').first();await handle.waitFor({state:'visible'});const before=await page.locator('.ci-product-table col').first().evaluate(e=>parseInt(e.style.width));await handle.focus();await page.keyboard.press('ArrowRight');assert.ok((await page.locator('.ci-product-table col').first().evaluate(e=>parseInt(e.style.width)))>before);assert.ok(await page.locator('.gov-save-layout').count()>0)}else{assert.equal(await page.locator('.ci-product-table .column-handle').count(),0);assert.equal(await page.locator('.ci-product-table .row-handle').count(),0)}
@@ -86,7 +101,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#sideUserName').innerText(),'Research User '+i);
   for(const width of [820,390]){
    await page.setViewportSize({width,height:844});await page.waitForTimeout(100);assert.ok(await page.locator('#hubMenu').isVisible());assert.ok(!await page.locator('#hubSidebar').isVisible());await page.locator('#hubMenu').click();assert.equal(await page.locator('#hubMenu').getAttribute('aria-expanded'),'true');await page.locator('[data-hub-route=insights]').click();assert.equal(await page.locator('#hubMenu').getAttribute('aria-expanded'),'false');
-   await page.evaluate(()=>navigate('industry'));await page.locator('.exec-tab[data-tab=historical]').click();await page.locator('.hub-historical').waitFor();const narrow=await measure();assert.ok(narrow.doc<=narrow.screen+1,JSON.stringify(narrow));assert.ok(narrow.main>=width-2)
+   await page.evaluate(()=>navigate('industry'));await page.locator('.exec-tab[data-tab=historical]').click();await page.locator('.hub-historical').waitFor();const narrow=await measure();assert.ok(narrow.doc<=narrow.screen+1,JSON.stringify(narrow));assert.ok(narrow.main>=width-2);await page.evaluate(()=>navigate('pmr','adoption-barriers'));await page.locator('.pmr-adoption-path').waitFor();const narrowPMR=await measure();assert.ok(narrowPMR.doc<=narrowPMR.screen+1,JSON.stringify(narrowPMR));
   }
   await page.close()
  }
@@ -112,7 +127,7 @@ const server=http.createServer((req,res)=>{
  await selectComponent('Decision agenda');await d.locator('input[name=width]').fill('75');await d.locator('select[name=noteAction]').selectOption('add');await d.locator('textarea[name=note]').fill('Owner-only workspace note');await publish('self');
  await govPage.locator('.leadership-decision .gov-note').waitFor();assert.ok((await govPage.locator('.leadership-decision .gov-note').innerText()).includes('Owner-only workspace note'));
  assert.equal(await govPage.locator('.leadership-decision').evaluate(el=>el.style.getPropertyValue('--gov-width')),'75%');
- await selectComponent('Decision agenda');await d.locator('select[name=visibility]').selectOption('hide');await publish('viewer');assert.ok(await govPage.locator('.leadership-decision').isVisible());
+ await selectComponent('Decision agenda');await d.locator('select[name=visibility]').selectOption('hide');await publish('viewer');await govPage.locator('.leadership-decision').waitFor({state:'visible'});
  await loginGov('Governance Contributor',1);assert.ok(await govPage.locator('.leadership-decision').isVisible());assert.equal(await govPage.locator('.leadership-decision .gov-note').count(),0);
  await selectComponent('Decision agenda');await d.locator('select[name=noteAction]').selectOption('add');await d.locator('textarea[name=note]').fill('Contributor proposed note');await d.locator('textarea[name=reason]').fill('Please validate the decision criteria.');await d.locator('[data-gov-editor] button[type=submit]').click();await d.waitFor({state:'hidden'});assert.equal(await govPage.locator('.leadership-decision .gov-note').count(),0);
  await loginGov('Governance Viewer',2);assert.ok(!await govPage.locator('#hubGovernance').isVisible());assert.ok(!await govPage.locator('.leadership-decision').isVisible());
@@ -122,7 +137,7 @@ const server=http.createServer((req,res)=>{
  await govPage.reload({waitUntil:'domcontentloaded'});await govPage.locator('.leadership-decision .gov-note').waitFor();assert.ok((await govPage.locator('.leadership-decision .gov-note').innerText()).includes('Contributor proposed note'));
  await loginGov('Governance Viewer',2);assert.ok(!await govPage.locator('.leadership-decision').isVisible());await govPage.locator('#hubExportTiles').click();assert.ok(!(await d.locator('.export-list').innerText()).includes('Decision agenda'));await d.locator('[data-close]').click();
  await loginGov('Governance Owner',0);await govPage.evaluate(()=>navigate('ci','company-profiles'));await govPage.locator('.cp-filter-shell').waitFor();await govPage.locator('#hubGovernance').click();await d.locator('[data-gov-target]').filter({hasText:'Page'}).first().click();await d.locator('select[name=visibility]').selectOption('hide');await publish('viewer');
- await loginGov('Governance Viewer',2);await govPage.evaluate(()=>{location.hash='ci/company-profiles'});await govPage.locator('.gov-blocked-placeholder').waitFor();assert.equal(await govPage.locator('.cp-filter-shell').count(),0);assert.ok(!await govPage.locator('#hubSidebar [data-route="ci/company-profiles"]').isVisible());
+ await loginGov('Governance Viewer',2);await govPage.evaluate(()=>{location.hash='ci/company-profiles'});await govPage.locator('.gov-blocked-placeholder').waitFor();await govPage.locator('.cp-filter-shell').waitFor({state:'detached'});assert.ok(!await govPage.locator('#hubSidebar [data-route="ci/company-profiles"]').isVisible());
  await loginGov('Governance Owner',0);await govPage.locator('#hubGovernance').click();await d.locator('[data-gov-changes]').click();await d.locator('[data-undo]').first().click();await d.locator('[data-confirm-undo]').click();await d.waitFor({state:'hidden'});
  await loginGov('Governance Viewer',2);await govPage.evaluate(()=>navigate('ci','company-profiles'));await govPage.locator('.cp-filter-shell').waitFor();await govPage.close();
  console.log('Governance UI: owner edits, audience scoping, contributor request, approval, viewer restrictions, local persistence, export exclusion and undo passed.');

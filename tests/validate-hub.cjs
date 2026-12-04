@@ -5,8 +5,8 @@ const {execFileSync}=require('node:child_process');
 const html=fs.readFileSync('index.html','utf8');
 const scripts=[...html.matchAll(/<script src="([^"?]+)(?:\?[^"]*)?"/g)].map(x=>x[1]);
 const styles=[...html.matchAll(/<link rel="stylesheet" href="([^"?]+)(?:\?[^"]*)?"/g)].map(x=>x[1]);
-assert.equal(scripts.length,43);
-assert.equal(styles.length,8);
+assert.equal(scripts.length,45);
+assert.equal(styles.length,9);
 for(const p of [...scripts,...styles])assert.ok(fs.existsSync(p),p);
 for(const p of scripts)execFileSync(process.execPath,['--check',p],{stdio:'inherit'});
 const ctx=vm.createContext({console});
@@ -38,3 +38,5 @@ assert.equal(ctx.HUB_REFRESH_META.schedule,'Monday 00:00 UTC');
 console.log('Conference, synthetic research and refresh metadata validated.');
 
 require('./governance-model.cjs');
+
+const pmr=ctx.HUB_PMR_STUDIES;assert.equal(pmr.definitions.length,8);assert.equal(ctx.PMR_SUBSEGMENTS.length,11);assert.equal(Object.keys(pmr.domainData).length,6);for(const [domain,studies] of Object.entries(pmr.domainData)){assert.ok(ctx.DOMAIN_DATA[domain],domain);assert.equal(Object.keys(studies).length,8);for(const d of pmr.definitions){assert.ok(d.source[1].startsWith('https://'));assert.equal(studies[d.id].length,3);for(const row of studies[d.id]){assert.ok(row.synthetic&&row.persona&&row.setting&&row.theme&&row.perspective&&row.action);if(d.id==='csat'||d.id==='nps'){assert.equal(row.state.length,2);assert.ok(row.state.every(v=>Number.isInteger(v)&&v>=(d.id==='csat'?1:0)&&v<=(d.id==='csat'?5:10)))}}}}console.log('Eight specialized PMR modules, six domains, 144 fictional cases and rating bounds validated.');

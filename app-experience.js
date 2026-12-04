@@ -200,7 +200,7 @@ function providerMarks(){
 }
 function decorateHeadings(){
  p.querySelectorAll(".section-head h2,.hub-result-head h2,.hub-page-title h1,.page-head h1,.card-title h3,.card-title h2,.hub-card>h3,.research-fact>h3,.repo-doc-card h3,.ci-conference-card h3").forEach(el=>appendIcon(el));
- document.querySelectorAll(".sidebar .subnav-btn").forEach(el=>appendIcon(el));providerMarks();
+ document.querySelectorAll(".sidebar .subnav-btn").forEach(el=>{const d=window.HUB_PMR_STUDIES?.definitions.find(x=>el.dataset.route==="pmr/"+x.id);if(d&&!el.querySelector(":scope > svg")&&window.hubPmrStudyIcon)el.insertAdjacentHTML("afterbegin",window.hubPmrStudyIcon(d.icon));else appendIcon(el)});providerMarks();
 }
 function companyMark(name){const host=typeof companyDomain==="function"?companyDomain(name):null;return '<span class="v6-company-mark" data-company-host="'+escText(host||"")+'" data-company-name="'+escText(name)+'" aria-hidden="true">'+escText(String(name||"").split(/\s+/).map(x=>x[0]||"").join("").slice(0,3).toUpperCase())+'</span>'}
 function actionButton(t,id,label){return '<button class="hub-button" data-v6-route="'+escText(t+(id?"/"+id:""))+'">'+escText(label)+' →</button>'}

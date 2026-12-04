@@ -1,4 +1,5 @@
 function renderSegmentOverview(type){
+  if(type==='pmr'&&window.hubRenderPMRDirectory)return window.hubRenderPMRDirectory();
   const list=(type==='ci'?CI_SUBSEGMENTS:PMR_SUBSEGMENTS).filter(x=>!window.hubScopeAllows||window.hubScopeAllows(type,x.id));
   const name=type==='ci'?'Competitive Intelligence':'Primary Market Research';
   const d=DOMAIN_DATA[currentDomain],en=enrichment();
@@ -114,6 +115,7 @@ function datasetFocusPanel(type,id,d){
 }
 
 function renderSubsegment(type,id){
+  if(type==='pmr'&&window.hubRenderSpecialPMR?.(id))return;
   const list=type==='ci'?CI_SUBSEGMENTS:PMR_SUBSEGMENTS;
   const item=list.find(x=>x.id===id);
   if(!item){navigate(type);return}
