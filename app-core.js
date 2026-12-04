@@ -57,7 +57,8 @@ function initializeApp(){
   $('avatarLabel').textContent=currentRole==='Hub Owner'?'HO':currentRole==='Contributor'?'CO':'VI';
   const opts=Object.keys(DOMAIN_DATA).map(n=>'<option '+(n===currentDomain?'selected':'')+'>'+esc(n)+'</option>').join('');$('topDomainSelect').innerHTML=opts;
   $('ciSubmenu').innerHTML=CI_SUBSEGMENTS.map(x=>'<button class="subnav-btn" data-route="ci/'+x.id+'" onclick="navigate(\'ci\',\''+x.id+'\')">'+esc(x.title)+'</button>').join('');
-  $('pmrSubmenu').innerHTML=PMR_SUBSEGMENTS.map(x=>'<button class="subnav-btn" data-route="pmr/'+x.id+'" onclick="navigate(\'pmr\',\''+x.id+'\')">'+esc(x.title)+'</button>').join('');
+  const pmrGroups=["Customer experience","Commercial intelligence","Market development","Product innovation","Cross-study analysis"];const pmrGroupOf=x=>window.HUB_PMR_STUDIES?.definitions.find(d=>d.id===x.id)?.group||(x.id==="voc"?"Customer experience":"Cross-study analysis");
+  $('pmrSubmenu').innerHTML=pmrGroups.map(g=>'<div class="pmr-nav-group"><small class="pmr-nav-label">'+esc(g)+'</small>'+PMR_SUBSEGMENTS.filter(x=>pmrGroupOf(x)===g).map(x=>'<button class="subnav-btn" data-route="pmr/'+x.id+'" onclick="navigate(\'pmr\',\''+x.id+'\')">'+esc(x.title)+'</button>').join('')+'</div>').join('');
   applyAccessMode();
   refreshGlobalFilters();
 }

@@ -1868,4 +1868,1908 @@ window.HUB_PMR_STUDIES = {
   },
   "designReference": "https://github.com/AtanuBarik/quest-intelligence-360/tree/3eb5e57be08dbd87e1328b5c5a6bdf0330adcf69/integrations"
 };
+/* Additional qualitative-first PMR research families. */
+(function(){const add={
+  "definitions": [
+    {
+      "id": "customer-effort",
+      "title": "Customer Effort & Service Recovery (CES)",
+      "group": "Customer experience",
+      "icon": "effort",
+      "kicker": "Resolution friction",
+      "overview": "Understand the work a customer must do to resolve a service issue, separate from satisfaction or recommendation.",
+      "question": "Where does the service burden move from the supplier to the customer, and how can it be removed?",
+      "method": "Transactional effort interviews with an ordinal easy-to-difficult prompt. This example uses qualitative effort categories, not a calculated CES benchmark.",
+      "source": [
+        "Qualtrics — Customer Effort Score",
+        "https://www.qualtrics.com/articles/customer-experience/customer-effort-score/"
+      ],
+      "visual": "Service effort friction map",
+      "output": "Resolution pathway and service recovery priorities",
+      "roles": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fields": [
+        "Task / touchpoint",
+        "Effort driver",
+        "Recovery owner"
+      ]
+    },
+    {
+      "id": "patient-preference",
+      "title": "Patient & Caregiver Preferences",
+      "group": "Product innovation",
+      "icon": "patient",
+      "kicker": "Benefit–burden trade-offs",
+      "overview": "Explore how patients and caregivers evaluate device or diagnostic options, acceptable burdens and important outcomes.",
+      "question": "Which trade-offs are acceptable to different patients, and which conditions cannot be compromised?",
+      "method": "Concept elicitation and qualitative preference interviews before any validated stated-preference study; no benefit-risk utilities or clinical outcomes are estimated.",
+      "source": [
+        "FDA — patient preference information in medical device decisions",
+        "https://www.fda.gov/about-fda/division-patient-centered-development/patient-preference-information-ppi-medical-device-decision-making"
+      ],
+      "visual": "Preference trade-off canvas",
+      "output": "Patient-centered attributes and proposed evidence needs",
+      "roles": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fields": [
+        "Desired outcome",
+        "Trade-off / condition",
+        "Non-negotiable"
+      ]
+    },
+    {
+      "id": "needs-segmentation",
+      "title": "Needs-based Segmentation & Personas",
+      "group": "Market development",
+      "icon": "segment",
+      "kicker": "Needs, motivations and behaviors",
+      "overview": "Identify behavioral need states and evidence preferences rather than grouping customers only by title or geography.",
+      "question": "How should positioning, support and engagement change for distinct need-based archetypes?",
+      "method": "Purposeful qualitative contrast of motivations, constraints and observed decision behavior; archetypes are hypotheses, not statistically validated clusters.",
+      "source": [
+        "CDC — audience research and communication development",
+        "https://www.cdc.gov/ccindex/tool/appendix-a.html"
+      ],
+      "visual": "Needs-to-engagement matrix",
+      "output": "Hypothesis-led persona segmentation and targeting",
+      "roles": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fields": [
+        "Core need",
+        "Decision behavior",
+        "Engagement preference"
+      ]
+    },
+    {
+      "id": "message-testing",
+      "title": "Messaging & Claims Research",
+      "group": "Commercial intelligence",
+      "icon": "message",
+      "kicker": "Comprehension and credibility",
+      "overview": "Test proposed non-promotional statements for comprehension, relevance, credibility and unintended interpretation.",
+      "question": "Which proposed messages are understood as intended, and what evidence or wording is needed?",
+      "method": "Cognitive interviews and message pretesting with neutral stimuli; all claims require substantiation and local regulatory review.",
+      "source": [
+        "CDC — testing messages and materials",
+        "https://www.cdc.gov/health-literacy/php/develop-materials/testing-messages-materials.html"
+      ],
+      "visual": "Message comprehension ladder",
+      "output": "Evidence-backed messaging refinement",
+      "roles": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fields": [
+        "Proposed message",
+        "Interpretation risk",
+        "Required proof"
+      ]
+    },
+    {
+      "id": "payer-access",
+      "title": "Payer, Reimbursement & Market Access",
+      "group": "Market development",
+      "icon": "shield",
+      "kicker": "Coverage and funding decision gates",
+      "overview": "Explore payer and access stakeholder evidence requirements, funding constraints and administrative barriers, separate from buyer preference or product pricing.",
+      "question": "What clinical, economic and implementation evidence is needed for coverage, funding or continued access?",
+      "method": "Qualitative payer, HTA and reimbursement interviews; distinguish authorization, coverage, coding, payment and local delivery. Scenarios are not actual coverage decisions.",
+      "source": [
+        "WHO — health technology assessment of medical devices, 2nd ed.",
+        "https://www.who.int/publications/i/item/9789240110878"
+      ],
+      "visual": "Access evidence gate board",
+      "output": "Evidence requirements and access research plan",
+      "roles": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fields": [
+        "Funding decision",
+        "Evidence hurdle",
+        "Validation owner"
+      ]
+    },
+    {
+      "id": "education-training",
+      "title": "Medical Education & Training Needs",
+      "group": "Product innovation",
+      "icon": "training",
+      "kicker": "Confidence and capability building",
+      "overview": "Identify learning needs, preferred delivery formats, reinforcement and assessment of understanding, distinct from product usability or satisfaction.",
+      "question": "What should different stakeholders learn, how should education be delivered, and how should understanding be checked?",
+      "method": "Learning-needs interviews, teach-back or show-me exercises, and formative assessment; fictional cases are not competency validation.",
+      "source": [
+        "AHRQ — teach-back approach",
+        "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html"
+      ],
+      "visual": "Learning pathway and reinforcement map",
+      "output": "Persona-specific education and capability plan",
+      "roles": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "fields": [
+        "Learning objective",
+        "Preferred format",
+        "Assessment / reinforcement"
+      ]
+    }
+  ],
+  "domainData": {
+    "Immunodiagnostics": {
+      "customer-effort": [
+        {
+          "id": "customer-effort-1",
+          "persona": "Allergist",
+          "setting": "Specialist clinic",
+          "theme": "Resolve ambiguous component report",
+          "state": "Moderate effort",
+          "perspective": "A result alone does not answer whether a sensitization pattern warrants more clinical investigation. The clinician contacts the laboratory and repeats the context with another person.",
+          "action": "Test a single consultation request with linked clinical context and a documented response route.",
+          "details": [
+            "Interpretation query",
+            "Repeated context and transfers",
+            "Specialist laboratory support"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-2",
+          "persona": "Laboratory supervisor",
+          "setting": "Hospital laboratory",
+          "theme": "Resolve analyzer exception",
+          "state": "High effort",
+          "perspective": "Instrument downtime requires separate technical and consumable tickets; staff re-enter serial numbers and lose the estimated resolution time.",
+          "action": "Observe ticket handoffs and test one case identifier, agreed escalation and status visibility.",
+          "details": [
+            "Analyzer support",
+            "Duplicate tickets and uncertainty",
+            "Technical service lead"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-3",
+          "persona": "Practice nurse",
+          "setting": "Outpatient clinic",
+          "theme": "Check specimen requirements",
+          "state": "Low effort",
+          "perspective": "An accessible current collection guide would let the team confirm sample handling before the appointment without calling multiple numbers.",
+          "action": "Evaluate guide discoverability and version control with clinic staff.",
+          "details": [
+            "Collection preparation",
+            "Information found without handoff",
+            "Laboratory customer support"
+          ],
+          "synthetic": true
+        }
+      ],
+      "patient-preference": [
+        {
+          "id": "patient-preference-1",
+          "persona": "Adult with suspected food allergy",
+          "setting": "Specialist clinic",
+          "theme": "Understand a diagnostic result",
+          "state": "Clarity first",
+          "perspective": "The patient values a clear explanation of what a positive result means more than receiving an extensive list of markers. Uncertainty is acceptable if the next clinical step is clear.",
+          "action": "Elicit preferred explanation formats and test understanding with a clinician; do not equate sensitization with clinical allergy.",
+          "details": [
+            "Understand personal implications",
+            "Accept further testing if explained",
+            "No unsupported diagnosis"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-2",
+          "persona": "Parent caregiver",
+          "setting": "Pediatric clinic",
+          "theme": "Minimize repeat specimen visits",
+          "state": "Burden sensitive",
+          "perspective": "A parent may accept a staged test pathway if it avoids unnecessary sample collection and makes follow-up predictable.",
+          "action": "Explore visit, specimen and uncertainty trade-offs with caregivers and pediatric specialists.",
+          "details": [
+            "Reduce repeat visits",
+            "Accept staged testing with rationale",
+            "Appropriate clinician oversight"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-3",
+          "persona": "Adult undergoing autoimmune evaluation",
+          "setting": "Outpatient clinic",
+          "theme": "Trust the diagnostic pathway",
+          "state": "Confidence sensitive",
+          "perspective": "The individual wants an understandable explanation of equivocal results and when a specialist might review them, rather than a definitive promise from one test.",
+          "action": "Use qualitative interviews to elicit meaningful outcomes and tolerance for uncertain results.",
+          "details": [
+            "Clear next step",
+            "Accept diagnostic uncertainty with support",
+            "No false reassurance"
+          ],
+          "synthetic": true
+        }
+      ],
+      "needs-segmentation": [
+        {
+          "id": "needs-segmentation-1",
+          "persona": "Allergist",
+          "setting": "Specialist clinic",
+          "theme": "Clinical specificity seeker",
+          "state": "Evidence-led",
+          "perspective": "This archetype values assay interpretation and clinical decision relevance; broader panels are not inherently attractive if they create ambiguous findings.",
+          "action": "Test a clinical-utility and interpretation-led value proposition with diverse allergists.",
+          "details": [
+            "Actionable interpretation",
+            "Evaluates assay evidence before switching",
+            "Specialist case-based discussion"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-2",
+          "persona": "Laboratory operations lead",
+          "setting": "Hospital laboratory",
+          "theme": "Workflow reliability optimizer",
+          "state": "Workflow-led",
+          "perspective": "The archetype seeks predictable run performance, training and fewer exceptions; an added assay must fit capacity and reporting routines.",
+          "action": "Map current workflow and verify total burden for competing platforms.",
+          "details": [
+            "Reliable throughput",
+            "Requires workflow trial and service plan",
+            "On-site workflow review"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-3",
+          "persona": "Purchasing manager",
+          "setting": "Regional laboratory network",
+          "theme": "Standardization steward",
+          "state": "Economics-led",
+          "perspective": "The archetype weighs supply reliability, platform consolidation and contractual predictability; specialty flexibility must be retained.",
+          "action": "Validate procurement and lab director alignment rather than assuming a low price wins.",
+          "details": [
+            "Network standardization",
+            "Seeks contractual and service evidence",
+            "Joint account review"
+          ],
+          "synthetic": true
+        }
+      ],
+      "message-testing": [
+        {
+          "id": "message-testing-1",
+          "persona": "Allergist",
+          "setting": "Specialist clinic",
+          "theme": "Component-level interpretation",
+          "state": "Needs qualification",
+          "perspective": "The phrase 'more precise results' may be understood as a stronger diagnostic claim than the assay evidence supports.",
+          "action": "Test a neutral description of reported components and the role of clinical correlation; review approved labeling.",
+          "details": [
+            "Additional component-level information",
+            "Could imply definitive diagnosis",
+            "Assay-specific evidence and intended use"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-2",
+          "persona": "Laboratory director",
+          "setting": "Hospital laboratory",
+          "theme": "Workflow consistency",
+          "state": "Potentially clear",
+          "perspective": "A statement about reduced manual steps is relevant only if the comparison uses the same workflow and assay menu.",
+          "action": "Validate time-and-motion evidence and specify the comparator before making an efficiency claim.",
+          "details": [
+            "Designed for streamlined workflows",
+            "Unclear baseline and exceptions",
+            "Comparable workflow study"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-3",
+          "persona": "Rheumatologist",
+          "setting": "Outpatient clinic",
+          "theme": "Reflex testing information",
+          "state": "Needs proof",
+          "perspective": "An automated reflex message could be interpreted as clinically appropriate for every patient, despite ordering and pathway differences.",
+          "action": "Test wording that clarifies configured reflex rules and clinician responsibility.",
+          "details": [
+            "Configurable reflex pathway",
+            "Could imply universal clinical appropriateness",
+            "Validated rules and local pathway"
+          ],
+          "synthetic": true
+        }
+      ],
+      "payer-access": [
+        {
+          "id": "payer-access-1",
+          "persona": "Payer medical policy reviewer",
+          "setting": "Health insurer",
+          "theme": "Specialty assay medical necessity",
+          "state": "Coverage evidence",
+          "perspective": "The hypothetical payer wants a defined intended-use population and evidence that results inform a management decision beyond routine testing.",
+          "action": "Gather indication-specific coverage policies, clinical utility studies and claims definitions.",
+          "details": [
+            "Whether indication is covered",
+            "Incremental management utility",
+            "Medical policy reviewer"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-2",
+          "persona": "Lab reimbursement lead",
+          "setting": "Reference laboratory",
+          "theme": "Code and reportable result mapping",
+          "state": "Coding / payment",
+          "perspective": "A code may exist but the laboratory still needs a defensible mapping from assay to documentation and contract terms.",
+          "action": "Review actual coding guidance, payer rules and denial reasons with reimbursement specialists.",
+          "details": [
+            "Billable service definition",
+            "Code is not a guarantee of payment",
+            "Reimbursement team"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-3",
+          "persona": "Hospital lab director",
+          "setting": "Health system",
+          "theme": "Specialty menu implementation",
+          "state": "Delivery feasibility",
+          "perspective": "The stakeholder needs a local budget case that accounts for repeat testing, staffing, referral alternatives and volume uncertainty.",
+          "action": "Construct a pathway cost comparison with measured local activity and test stewardship.",
+          "details": [
+            "Local funding and adoption",
+            "Operational and budget impact",
+            "Lab finance and clinical leadership"
+          ],
+          "synthetic": true
+        }
+      ],
+      "education-training": [
+        {
+          "id": "education-training-1",
+          "persona": "Allergist",
+          "setting": "Specialist clinic",
+          "theme": "Interpret component patterns",
+          "state": "Learn",
+          "perspective": "The clinician wants contextual examples rather than a catalog of assay features; educational content should explain the limits of results.",
+          "action": "Co-design case-based sessions with approved examples and check reasoning in a vignette.",
+          "details": [
+            "Interpret results within context",
+            "Case-based specialist session",
+            "Clinical vignette discussion"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-2",
+          "persona": "Lab scientist",
+          "setting": "Hospital laboratory",
+          "theme": "Manage lot changes and QC",
+          "state": "Practice",
+          "perspective": "New staff need supervised practice with exception handling and documentation rather than a one-time product tour.",
+          "action": "Use a trainer-approved sandbox and assess the documented workflow.",
+          "details": [
+            "Recognize and escalate QC exception",
+            "Hands-on supervised practice",
+            "Observed task and feedback"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-3",
+          "persona": "Referral coordinator",
+          "setting": "Outpatient clinic",
+          "theme": "Explain follow-up process",
+          "state": "Reinforce",
+          "perspective": "Referral staff need short, accessible refreshers that distinguish preparation, result availability and referral decisions.",
+          "action": "Develop a current job aid and verify understanding of the escalation contact.",
+          "details": [
+            "Communicate next steps",
+            "Short searchable job aid",
+            "Teach-back and periodic refresh"
+          ],
+          "synthetic": true
+        }
+      ]
+    },
+    "Diabetes Monitoring & Blood Glucose Monitoring": {
+      "customer-effort": [
+        {
+          "id": "customer-effort-1",
+          "persona": "CGM user",
+          "setting": "Home",
+          "theme": "Replace failed sensor",
+          "state": "High effort",
+          "perspective": "A replacement request may require repeating product details between the app, distributor and support team while the user worries about a monitoring gap.",
+          "action": "Map replacement handoffs and test a single verified ticket with clear status and escalation.",
+          "details": [
+            "Replacement request",
+            "Repeated authentication and supplier handoff",
+            "Customer support"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-2",
+          "persona": "Diabetes educator",
+          "setting": "Diabetes clinic",
+          "theme": "Resolve app pairing question",
+          "state": "Moderate effort",
+          "perspective": "The educator may need to identify the phone version, app and device generation before locating an appropriate support resource.",
+          "action": "Test a searchable model-specific troubleshooting directory and escalation process.",
+          "details": [
+            "Connectivity support",
+            "Multiple compatibility lookups",
+            "Digital support"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-3",
+          "persona": "Pharmacy technician",
+          "setting": "Retail pharmacy",
+          "theme": "Confirm refill availability",
+          "state": "Low effort",
+          "perspective": "A reliable stock confirmation with an estimated collection date reduces repeated calls by the patient and pharmacy.",
+          "action": "Evaluate status notifications and fulfillment exceptions with actual pharmacies.",
+          "details": [
+            "Refill fulfillment",
+            "Clear stock status",
+            "Distribution partner"
+          ],
+          "synthetic": true
+        }
+      ],
+      "patient-preference": [
+        {
+          "id": "patient-preference-1",
+          "persona": "Adult using CGM",
+          "setting": "Home",
+          "theme": "Reduce nighttime interruptions",
+          "state": "Burden sensitive",
+          "perspective": "The user values informative alerts but may feel overwhelmed by frequent notifications. Individual needs depend on treatment and clinician guidance.",
+          "action": "Elicit alert burden and preferred information without making recommendations about safety settings.",
+          "details": [
+            "Useful notifications",
+            "Accept alerts when actionable",
+            "Preserve clinically appropriate safety features"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-2",
+          "persona": "Parent caregiver",
+          "setting": "Home / school",
+          "theme": "Share glucose information",
+          "state": "Confidence sensitive",
+          "perspective": "A caregiver wants reassurance that a child and responsible adults understand who receives information and what each person should do.",
+          "action": "Explore permissions, privacy and shared-care expectations with families and clinicians.",
+          "details": [
+            "Coordinated oversight",
+            "Accept sharing with appropriate consent",
+            "Privacy and safe role boundaries"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-3",
+          "persona": "Adult considering CGM",
+          "setting": "Primary care",
+          "theme": "Wear comfort and cost",
+          "state": "Value sensitive",
+          "perspective": "The individual may prefer unobtrusive monitoring but is concerned about recurring cost and whether the data is useful for their treatment.",
+          "action": "Test benefit-burden concepts across eligible treatment groups; distinguish willingness from coverage.",
+          "details": [
+            "Comfortable sustained use",
+            "Accept recurring effort if value is clear",
+            "Affordability and appropriate indication"
+          ],
+          "synthetic": true
+        }
+      ],
+      "needs-segmentation": [
+        {
+          "id": "needs-segmentation-1",
+          "persona": "Endocrinologist",
+          "setting": "Specialist clinic",
+          "theme": "Outcome-focused integrator",
+          "state": "Evidence-led",
+          "perspective": "This archetype seeks evidence by insulin use and clinical indication, and information that fits the clinical visit rather than more unstructured data.",
+          "action": "Test treatment-stratum-specific evidence and reports in clinical workflow interviews.",
+          "details": [
+            "Meaningful management insights",
+            "Requires relevant comparative evidence",
+            "Peer education and report review"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-2",
+          "persona": "Patient educator",
+          "setting": "Diabetes clinic",
+          "theme": "Confidence builder",
+          "state": "Support-led",
+          "perspective": "The archetype emphasizes a successful first use, manageable alerts and clear expectations before patients leave the clinic.",
+          "action": "Prototype onboarding and support formats; evaluate understanding with eligible users.",
+          "details": [
+            "Confident start and persistence",
+            "Values hands-on education",
+            "Live training and follow-up"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-3",
+          "persona": "Pharmacy access manager",
+          "setting": "Retail pharmacy",
+          "theme": "Access coordinator",
+          "state": "Economics-led",
+          "perspective": "The archetype prioritizes coverage verification, refill continuity and predictable supplier processes; interest in a product does not resolve payment friction.",
+          "action": "Validate workflow with pharmacy, prescriber and payer perspectives.",
+          "details": [
+            "Reliable access and refill",
+            "Checks fulfillment and coverage",
+            "Channel playbook"
+          ],
+          "synthetic": true
+        }
+      ],
+      "message-testing": [
+        {
+          "id": "message-testing-1",
+          "persona": "Adult considering CGM",
+          "setting": "Primary care",
+          "theme": "Actionable glucose insights",
+          "state": "Needs qualification",
+          "perspective": "'Know what to do next' may imply the device provides individual treatment advice beyond its intended role.",
+          "action": "Pretest neutral wording about glucose information; validate understanding of clinician-directed decisions.",
+          "details": [
+            "Glucose trends to discuss with your care team",
+            "Could imply treatment recommendations",
+            "Intended use and patient comprehension"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-2",
+          "persona": "Diabetes educator",
+          "setting": "Diabetes clinic",
+          "theme": "Simplified sensor onboarding",
+          "state": "Needs proof",
+          "perspective": "A simplicity claim is credible only for the specific setup, device and user population, including accessibility needs.",
+          "action": "Compare supported setup tasks and formative evaluation before approving a claim.",
+          "details": [
+            "Designed to support sensor setup",
+            "Could imply universally effortless setup",
+            "Task-based evidence"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-3",
+          "persona": "Payer reviewer",
+          "setting": "Health insurer",
+          "theme": "Monitoring value",
+          "state": "Needs proof",
+          "perspective": "A broad 'better outcomes' statement hides treatment group, comparator and follow-up period.",
+          "action": "Test indication-specific evidence summaries and have reviewers identify missing clinical and economic data.",
+          "details": [
+            "Monitoring evidence for defined populations",
+            "Overgeneralization across indications",
+            "Relevant clinical study and population"
+          ],
+          "synthetic": true
+        }
+      ],
+      "payer-access": [
+        {
+          "id": "payer-access-1",
+          "persona": "Payer policy lead",
+          "setting": "Health insurer",
+          "theme": "Eligibility and coverage",
+          "state": "Coverage evidence",
+          "perspective": "The hypothetical reviewer differentiates device labeling from covered population and documentation; different treatment groups may require distinct evidence.",
+          "action": "Review actual policy criteria, clinical outcomes and appropriate eligibility pathways.",
+          "details": [
+            "Coverage population",
+            "Indication and treatment-specific evidence",
+            "Payer medical policy"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-2",
+          "persona": "DME supplier",
+          "setting": "Distribution channel",
+          "theme": "Authorization and renewal",
+          "state": "Coding / payment",
+          "perspective": "The supplier needs accurate documentation, eligibility and renewal requirements before committing to fulfillment.",
+          "action": "Interview payer and supplier teams; map actual denial and resubmission reasons.",
+          "details": [
+            "Reimbursable supply pathway",
+            "Documentation and continuity",
+            "Access operations"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-3",
+          "persona": "Clinic administrator",
+          "setting": "Diabetes clinic",
+          "theme": "Data review capacity",
+          "state": "Delivery feasibility",
+          "perspective": "The clinic may need resources for onboarding and ongoing review; coverage alone does not create workflow capacity.",
+          "action": "Assess actual staff time, referral patterns and reimbursement conditions separately.",
+          "details": [
+            "Local delivery and budget",
+            "Staff capacity and service costs",
+            "Clinic operations"
+          ],
+          "synthetic": true
+        }
+      ],
+      "education-training": [
+        {
+          "id": "education-training-1",
+          "persona": "New CGM user",
+          "setting": "Home",
+          "theme": "Understand the display and alerts",
+          "state": "Learn",
+          "perspective": "The user wants a plain-language explanation of what information appears and when to contact the care team.",
+          "action": "Test accessible learning materials and teach-back using intended-use examples.",
+          "details": [
+            "Interpret information safely",
+            "Short guided introduction",
+            "Teach-back with clinician-approved scenario"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-2",
+          "persona": "Diabetes educator",
+          "setting": "Diabetes clinic",
+          "theme": "Support first-use confidence",
+          "state": "Practice",
+          "perspective": "Educators need a consistent way to demonstrate supported setup and help users identify where to seek assistance.",
+          "action": "Co-design a supported practice session and check understanding with representative users.",
+          "details": [
+            "Demonstrate onboarding support",
+            "Hands-on coached practice",
+            "Observed supported task"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-3",
+          "persona": "Pharmacy staff",
+          "setting": "Retail pharmacy",
+          "theme": "Keep access guidance current",
+          "state": "Reinforce",
+          "perspective": "Staff benefit from a current quick reference for product availability and escalation, with clear separation from clinical advice.",
+          "action": "Validate a versioned FAQ and periodically test route selection.",
+          "details": [
+            "Direct appropriate access questions",
+            "Concise role-specific job aid",
+            "Scenario-based refresher"
+          ],
+          "synthetic": true
+        }
+      ]
+    },
+    "Eye Health": {
+      "customer-effort": [
+        {
+          "id": "customer-effort-1",
+          "persona": "Cataract clinic coordinator",
+          "setting": "Outpatient clinic",
+          "theme": "Resolve lens order mismatch",
+          "state": "High effort",
+          "perspective": "A lens order discrepancy can lead to multiple calls between clinic, distributor and operating team, with uncertainty about case readiness.",
+          "action": "Map exception handling and test one confirmed order status and escalation path.",
+          "details": [
+            "Lens order exception",
+            "Separate supplier contacts",
+            "Account logistics"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-2",
+          "persona": "Optometrist",
+          "setting": "Community practice",
+          "theme": "Find current lens information",
+          "state": "Low effort",
+          "perspective": "A clearly versioned product and referral information resource reduces time spent reconciling outdated brochures.",
+          "action": "Test content search and date visibility; confirm approved product information.",
+          "details": [
+            "Locate product information",
+            "Single current source",
+            "Medical information"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-3",
+          "persona": "ASC manager",
+          "setting": "Ambulatory surgery center",
+          "theme": "Arrange equipment service",
+          "state": "Moderate effort",
+          "perspective": "The manager may have to coordinate availability, engineer dispatch and case rescheduling through several channels.",
+          "action": "Validate dispatch status and escalation communications; measure actual time spent.",
+          "details": [
+            "Equipment support",
+            "Scheduling handoffs",
+            "Field service"
+          ],
+          "synthetic": true
+        }
+      ],
+      "patient-preference": [
+        {
+          "id": "patient-preference-1",
+          "persona": "Adult considering cataract surgery",
+          "setting": "Outpatient clinic",
+          "theme": "Visual goals and trade-offs",
+          "state": "Confidence sensitive",
+          "perspective": "A patient values the ability to discuss different visual priorities and potential limitations rather than assuming every lens suits every lifestyle.",
+          "action": "Elicit meaningful visual goals and comprehension of clinician-explained alternatives.",
+          "details": [
+            "Understand expected visual experience",
+            "Accept individualized trade-offs",
+            "Informed clinician-led choice"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-2",
+          "persona": "Caregiver of older adult",
+          "setting": "Home",
+          "theme": "Predictable follow-up",
+          "state": "Burden sensitive",
+          "perspective": "A caregiver considers transport, scheduling and ability to support follow-up; convenience must not displace appropriate clinical care.",
+          "action": "Explore caregiver support needs and perceived burden of follow-up pathways.",
+          "details": [
+            "Manage follow-up logistics",
+            "Accept visits with clear plan",
+            "Appropriate postoperative care"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-3",
+          "persona": "Adult considering premium IOL",
+          "setting": "Cataract clinic",
+          "theme": "Affordability and expectations",
+          "state": "Value sensitive",
+          "perspective": "The patient weighs elective expense against the personally important visual goals and uncertainty discussed by the surgeon.",
+          "action": "Test neutral preference attributes without promising spectacle independence or specific outcomes.",
+          "details": [
+            "Value relative to personal goals",
+            "Accept cost only with understood trade-offs",
+            "No guarantee of visual outcomes"
+          ],
+          "synthetic": true
+        }
+      ],
+      "needs-segmentation": [
+        {
+          "id": "needs-segmentation-1",
+          "persona": "Cataract surgeon",
+          "setting": "Hospital ophthalmology",
+          "theme": "Outcome-focused specialist",
+          "state": "Evidence-led",
+          "perspective": "This archetype values procedure-specific evidence, refractive predictability and patient selection; broad promotional claims are less useful.",
+          "action": "Test a lens-class-specific evidence summary and case discussion.",
+          "details": [
+            "Appropriate visual outcomes",
+            "Compares clinical data and patient fit",
+            "Peer-led evidence review"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-2",
+          "persona": "ASC administrator",
+          "setting": "Ambulatory surgery center",
+          "theme": "Case-flow optimizer",
+          "state": "Workflow-led",
+          "perspective": "The archetype prioritizes instrument readiness, turnover and supplier responsiveness because delayed cases affect daily capacity.",
+          "action": "Investigate actual workflow exceptions and service terms in ASC interviews.",
+          "details": [
+            "Predictable operating schedule",
+            "Requires supply and service assurance",
+            "Operational review"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-3",
+          "persona": "Patient counselor",
+          "setting": "Cataract clinic",
+          "theme": "Expectation manager",
+          "state": "Support-led",
+          "perspective": "The archetype needs accessible and balanced explanations of options, costs and limitations before the clinical decision.",
+          "action": "Evaluate decision aids and plain-language communication with diverse patients.",
+          "details": [
+            "Informed expectations",
+            "Seeks understandable materials",
+            "Counseling toolkit"
+          ],
+          "synthetic": true
+        }
+      ],
+      "message-testing": [
+        {
+          "id": "message-testing-1",
+          "persona": "Cataract surgeon",
+          "setting": "Hospital ophthalmology",
+          "theme": "Visual performance language",
+          "state": "Needs proof",
+          "perspective": "A phrase such as 'enhanced vision' is too broad unless it specifies the lens, endpoint, population and comparison.",
+          "action": "Test a clearly defined evidence statement and verify label alignment.",
+          "details": [
+            "Visual performance in a defined study",
+            "Ambiguous endpoint and comparator",
+            "Comparable clinical endpoint"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-2",
+          "persona": "Patient counselor",
+          "setting": "Cataract clinic",
+          "theme": "Options explanation",
+          "state": "Needs qualification",
+          "perspective": "'Freedom from glasses' may be interpreted as a guaranteed result; expectations depend on individual circumstances and lens class.",
+          "action": "Use neutral descriptions of potential benefits and limitations; test comprehension.",
+          "details": [
+            "Discuss your visual goals and options",
+            "Could imply guaranteed independence",
+            "Approved information and comprehension testing"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-3",
+          "persona": "ASC administrator",
+          "setting": "Ambulatory surgery center",
+          "theme": "Equipment reliability",
+          "state": "Potentially clear",
+          "perspective": "A service commitment is useful when response time and exclusions are explicit and locally achievable.",
+          "action": "Validate signed SLA terms and assess comprehension with administrators.",
+          "details": [
+            "Defined equipment service response",
+            "Could imply guarantee beyond contract",
+            "Local service agreement"
+          ],
+          "synthetic": true
+        }
+      ],
+      "payer-access": [
+        {
+          "id": "payer-access-1",
+          "persona": "Health-system payer liaison",
+          "setting": "Health system",
+          "theme": "Standard versus elective pathway",
+          "state": "Coverage evidence",
+          "perspective": "Coverage and patient-pay components must be understood separately; the hypothetical liaison asks what is included in the standard episode.",
+          "action": "Map actual local benefit and contract arrangements with appropriate specialists.",
+          "details": [
+            "Covered surgical episode",
+            "Clear separation of covered and elective elements",
+            "Payer liaison"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-2",
+          "persona": "ASC finance director",
+          "setting": "Ambulatory surgery center",
+          "theme": "Device cost and payment",
+          "state": "Coding / payment",
+          "perspective": "An implant or equipment cost does not automatically create a separate reimbursement entitlement within the procedure.",
+          "action": "Review applicable payment rules and contract structures for the setting.",
+          "details": [
+            "Procedure payment and cost",
+            "Payment scope and cost allocation",
+            "Revenue cycle"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-3",
+          "persona": "Ophthalmology service lead",
+          "setting": "Hospital",
+          "theme": "Capacity for cataract access",
+          "state": "Delivery feasibility",
+          "perspective": "A new technology can be difficult to deploy when staffing, theater time or follow-up pathways are constrained.",
+          "action": "Build a local capacity and service scenario from observed activity rather than prevalence.",
+          "details": [
+            "Local funding and capacity",
+            "Theater and follow-up resources",
+            "Service-line leadership"
+          ],
+          "synthetic": true
+        }
+      ],
+      "education-training": [
+        {
+          "id": "education-training-1",
+          "persona": "Patient counselor",
+          "setting": "Cataract clinic",
+          "theme": "Explain lens choices",
+          "state": "Learn",
+          "perspective": "Counselors need neutral, accessible language that explains trade-offs without replacing the surgeon's assessment.",
+          "action": "Co-design materials and test understanding of potential limitations.",
+          "details": [
+            "Communicate lens options",
+            "Plain-language guided materials",
+            "Teach-back"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-2",
+          "persona": "Scrub nurse",
+          "setting": "Ambulatory surgery center",
+          "theme": "Prepare equipment and supplies",
+          "state": "Practice",
+          "perspective": "Staff prefer hands-on instruction for the supported workflow and clear escalation when the planned equipment is unavailable.",
+          "action": "Assess representative tasks using approved training materials.",
+          "details": [
+            "Prepare supported equipment workflow",
+            "Supervised skills session",
+            "Observed workflow"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-3",
+          "persona": "Cataract surgeon",
+          "setting": "Hospital ophthalmology",
+          "theme": "Refresh evidence and technique",
+          "state": "Reinforce",
+          "perspective": "Surgeons may benefit from focused peer discussion when product labeling or evidence changes, rather than repeated generic training.",
+          "action": "Build an evidence-update format with clinical review and version tracking.",
+          "details": [
+            "Stay current on approved evidence",
+            "Peer case discussion",
+            "Periodic knowledge check"
+          ],
+          "synthetic": true
+        }
+      ]
+    },
+    "Orthopedics & Sports medicine": {
+      "customer-effort": [
+        {
+          "id": "customer-effort-1",
+          "persona": "OR coordinator",
+          "setting": "Hospital",
+          "theme": "Resolve missing instrument set",
+          "state": "High effort",
+          "perspective": "A missing set can create repeated supplier calls and manual checks with sterile processing while a scheduled case is at risk of delay.",
+          "action": "Map instrument confirmation, exception owner and escalation before the procedure.",
+          "details": [
+            "Instrument availability",
+            "Multiple inventory and logistics handoffs",
+            "Field logistics"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-2",
+          "persona": "Surgeon",
+          "setting": "Ambulatory surgery center",
+          "theme": "Access procedure planning support",
+          "state": "Moderate effort",
+          "perspective": "The surgeon may search separate planning resources and contact several representatives for a compatible workflow.",
+          "action": "Test one procedure-specific support entry point and verify product compatibility.",
+          "details": [
+            "Planning assistance",
+            "Fragmented support channels",
+            "Clinical applications team"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-3",
+          "persona": "Sterile processing lead",
+          "setting": "Hospital",
+          "theme": "Locate current reprocessing instructions",
+          "state": "Low effort",
+          "perspective": "A verified, searchable product identifier and current IFU can reduce the need for manual document reconciliation.",
+          "action": "Observe retrieval tasks using approved instructions and test version control.",
+          "details": [
+            "Instruction retrieval",
+            "Accessible correct documentation",
+            "Technical documentation"
+          ],
+          "synthetic": true
+        }
+      ],
+      "patient-preference": [
+        {
+          "id": "patient-preference-1",
+          "persona": "Adult considering joint replacement",
+          "setting": "Orthopedic clinic",
+          "theme": "Function versus recovery burden",
+          "state": "Confidence sensitive",
+          "perspective": "The patient values everyday function and an understandable recovery pathway; the clinical risks and likely outcomes need individual discussion.",
+          "action": "Elicit personally meaningful activities and outcomes with clinician oversight.",
+          "details": [
+            "Return to important activities",
+            "Accept recovery burden if understood",
+            "Informed consent and clinical suitability"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-2",
+          "persona": "Recreational athlete",
+          "setting": "Sports clinic",
+          "theme": "Return-to-activity expectations",
+          "state": "Value sensitive",
+          "perspective": "The athlete may prioritize confidence in rehabilitation and long-term function rather than the shortest promised recovery.",
+          "action": "Explore preferred outcome attributes and uncertainty tolerance without suggesting timelines.",
+          "details": [
+            "Meaningful activity and function",
+            "Accept uncertainty with clear rehabilitation plan",
+            "No guaranteed return date"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-3",
+          "persona": "Family caregiver",
+          "setting": "Home",
+          "theme": "Support during recovery",
+          "state": "Burden sensitive",
+          "perspective": "The caregiver values a clear description of support needs, appointments and escalation responsibilities.",
+          "action": "Interview caregivers about information and logistics needs alongside the patient.",
+          "details": [
+            "Predictable support requirements",
+            "Accept planned care responsibilities",
+            "Appropriate clinical escalation"
+          ],
+          "synthetic": true
+        }
+      ],
+      "needs-segmentation": [
+        {
+          "id": "needs-segmentation-1",
+          "persona": "Orthopedic surgeon",
+          "setting": "Hospital",
+          "theme": "Evidence-centered implant selector",
+          "state": "Evidence-led",
+          "perspective": "This archetype assesses implant performance, patient fit and comparable follow-up evidence before changing routine practice.",
+          "action": "Validate implant-class decision criteria with surgeons and registry/evidence context.",
+          "details": [
+            "Evidence and patient fit",
+            "Requires credible comparative support",
+            "Peer clinical discussion"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-2",
+          "persona": "OR manager",
+          "setting": "Hospital",
+          "theme": "Instrument-readiness optimizer",
+          "state": "Workflow-led",
+          "perspective": "The archetype focuses on set availability, sterilization coordination and training because workflow interruptions affect case capacity.",
+          "action": "Measure actual exceptions and evaluate operational support propositions.",
+          "details": [
+            "Reliable case readiness",
+            "Requires service and logistics trial",
+            "Operational site visit"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-3",
+          "persona": "ASC director",
+          "setting": "Ambulatory surgery center",
+          "theme": "Total-cost steward",
+          "state": "Economics-led",
+          "perspective": "The archetype weighs procedure economics and inventory model alongside surgeon preference, with concern about capital utilization.",
+          "action": "Test local case economics and contracting preferences without assuming universal reimbursement.",
+          "details": [
+            "Predictable case economics",
+            "Evaluates service and inventory economics",
+            "Joint commercial review"
+          ],
+          "synthetic": true
+        }
+      ],
+      "message-testing": [
+        {
+          "id": "message-testing-1",
+          "persona": "Orthopedic surgeon",
+          "setting": "Hospital",
+          "theme": "Implant performance language",
+          "state": "Needs proof",
+          "perspective": "'Long-lasting performance' could be interpreted as an implant-specific superiority claim without comparable follow-up and revision definitions.",
+          "action": "Test endpoint-specific language and obtain appropriate clinical and regulatory review.",
+          "details": [
+            "Reported performance in a defined cohort",
+            "Overstatement of survivorship",
+            "Comparable follow-up and endpoint"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-2",
+          "persona": "OR manager",
+          "setting": "Hospital",
+          "theme": "Streamlined instrumentation",
+          "state": "Needs qualification",
+          "perspective": "A smaller instrument set may be useful but not necessarily reduce preparation time across all procedures.",
+          "action": "Verify supported configuration and observe procedure-specific workflow.",
+          "details": [
+            "Designed to simplify instrument preparation",
+            "Unclear procedure and baseline",
+            "Time-and-motion comparison"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-3",
+          "persona": "ASC director",
+          "setting": "Ambulatory surgery center",
+          "theme": "Predictable procedure support",
+          "state": "Potentially clear",
+          "perspective": "An operational promise is relevant when the included support, response terms and exceptions are explicit.",
+          "action": "Validate service scope and test whether the agreement is understood.",
+          "details": [
+            "Defined service and instrument support",
+            "Could imply uncontracted coverage",
+            "Documented service terms"
+          ],
+          "synthetic": true
+        }
+      ],
+      "payer-access": [
+        {
+          "id": "payer-access-1",
+          "persona": "Payer reviewer",
+          "setting": "Health insurer",
+          "theme": "Appropriate procedure selection",
+          "state": "Coverage evidence",
+          "perspective": "The hypothetical reviewer needs a defined indication and clinical criteria, rather than a general claim about new implant technology.",
+          "action": "Review actual coverage criteria, relevant outcomes and procedure-specific evidence.",
+          "details": [
+            "Procedure coverage",
+            "Clinical indication and comparator",
+            "Medical policy"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-2",
+          "persona": "ASC reimbursement manager",
+          "setting": "Ambulatory surgery center",
+          "theme": "Implant and facility economics",
+          "state": "Coding / payment",
+          "perspective": "Facility payment, implant cost and any separate device payment must be checked rather than assumed.",
+          "action": "Map local coding and payment rules and validate contract-specific costs.",
+          "details": [
+            "Payment and cost allocation",
+            "Setting-specific payment rules",
+            "Revenue cycle"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-3",
+          "persona": "Hospital service-line lead",
+          "setting": "Hospital",
+          "theme": "Capital and instrument investment",
+          "state": "Delivery feasibility",
+          "perspective": "A new enabling technology must fit procedure volumes, staffing, training and capital constraints.",
+          "action": "Build a validated capacity and utilization case with finance and OR stakeholders.",
+          "details": [
+            "Local technology funding",
+            "Capital and operational utilization",
+            "Service-line finance"
+          ],
+          "synthetic": true
+        }
+      ],
+      "education-training": [
+        {
+          "id": "education-training-1",
+          "persona": "Orthopedic surgeon",
+          "setting": "Hospital",
+          "theme": "Evaluate approved implant evidence",
+          "state": "Learn",
+          "perspective": "Surgeons need evidence tied to indication, patient group and technique, not generalized innovation messages.",
+          "action": "Develop peer-reviewed educational material with defined evidence limitations.",
+          "details": [
+            "Assess appropriate implant evidence",
+            "Peer-led evidence session",
+            "Case-based knowledge check"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-2",
+          "persona": "OR and sterile processing team",
+          "setting": "Hospital",
+          "theme": "Coordinate supported instrument workflow",
+          "state": "Practice",
+          "perspective": "Staff may need supervised practice linking product identifiers to approved handling and documentation.",
+          "action": "Use approved training with representative roles and observe task completion.",
+          "details": [
+            "Prepare and coordinate instruments",
+            "Cross-functional supervised session",
+            "Observed task"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-3",
+          "persona": "ASC coordinator",
+          "setting": "Ambulatory surgery center",
+          "theme": "Sustain case-readiness routines",
+          "state": "Reinforce",
+          "perspective": "New hires and occasional users need concise reminders of responsibility, escalation and current supplier contacts.",
+          "action": "Create a versioned job aid and confirm understanding during refresher training.",
+          "details": [
+            "Maintain case-readiness process",
+            "Short job aid and periodic review",
+            "Scenario check"
+          ],
+          "synthetic": true
+        }
+      ]
+    },
+    "Advanced wound management": {
+      "customer-effort": [
+        {
+          "id": "customer-effort-1",
+          "persona": "Tissue viability nurse",
+          "setting": "Acute hospital",
+          "theme": "Arrange NPWT discharge transition",
+          "state": "High effort",
+          "perspective": "A nurse may coordinate supplier delivery, device ownership, home team readiness and consumables across multiple contacts; unclear ownership creates rework.",
+          "action": "Map actual handoffs and compare a named case coordinator with the existing process.",
+          "details": [
+            "Discharge device coordination",
+            "Repeated calls and unclear ownership",
+            "Hospital-to-home service lead"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-2",
+          "persona": "Community wound nurse",
+          "setting": "Community care",
+          "theme": "Resolve equipment or supply query",
+          "state": "Moderate effort",
+          "perspective": "The nurse needs to identify the correct device and contract before finding a service contact; the patient may not know which provider is responsible.",
+          "action": "Test a verified case-specific contact and escalation directory.",
+          "details": [
+            "Home therapy support",
+            "Unclear supplier responsibilities",
+            "Community support"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-3",
+          "persona": "Device library coordinator",
+          "setting": "Hospital",
+          "theme": "Confirm pump collection",
+          "state": "Low effort",
+          "perspective": "A single collection booking with confirmation and device reference would make returned equipment easier to reconcile.",
+          "action": "Observe actual collection and inventory reconciliation; test a closed-loop status update.",
+          "details": [
+            "Pump return",
+            "Clear booking and collection status",
+            "Logistics provider"
+          ],
+          "synthetic": true
+        }
+      ],
+      "patient-preference": [
+        {
+          "id": "patient-preference-1",
+          "persona": "Patient receiving wound therapy",
+          "setting": "Home",
+          "theme": "Mobility and daily routine",
+          "state": "Burden sensitive",
+          "perspective": "The patient may value managing daily activities and knowing who to contact about equipment concerns, while remaining within clinician-directed care.",
+          "action": "Explore meaningful daily-life attributes and support needs; do not infer therapy effectiveness.",
+          "details": [
+            "Maintain daily routine",
+            "Accept necessary device burden with support",
+            "Clinically appropriate care"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-2",
+          "persona": "Family caregiver",
+          "setting": "Home",
+          "theme": "Understand responsibility and support",
+          "state": "Confidence sensitive",
+          "perspective": "A caregiver may be willing to help if responsibilities and escalation are explained, but does not want to become an untrained device technician.",
+          "action": "Interview caregivers and clinicians on acceptable responsibilities and communication.",
+          "details": [
+            "Clear role and support",
+            "Accept defined care tasks",
+            "No unsupported clinical responsibility"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-3",
+          "persona": "Patient with recurrent wound",
+          "setting": "Community clinic",
+          "theme": "Comfort and continuity",
+          "state": "Value sensitive",
+          "perspective": "The individual considers comfort, dressing visits and continuity of care together; preferences may differ by wound condition and treatment.",
+          "action": "Elicit preferences by care context and clinically appropriate alternatives, without ranking products.",
+          "details": [
+            "Predictable care experience",
+            "Accept planned visits when understood",
+            "Wound-specific clinical suitability"
+          ],
+          "synthetic": true
+        }
+      ],
+      "needs-segmentation": [
+        {
+          "id": "needs-segmentation-1",
+          "persona": "Tissue viability specialist",
+          "setting": "Acute hospital",
+          "theme": "Therapy-enablement advocate",
+          "state": "Evidence-led",
+          "perspective": "This archetype prioritizes appropriate wound selection, reliable therapy initiation and escalation support, and values evidence that addresses defined wound types.",
+          "action": "Test clinical support and pathway evidence with tissue viability specialists.",
+          "details": [
+            "Therapy continuity and evidence",
+            "Requires indication-specific validation",
+            "Clinical pathway workshop"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-2",
+          "persona": "Device library manager",
+          "setting": "Hospital",
+          "theme": "Fleet and logistics optimizer",
+          "state": "Workflow-led",
+          "perspective": "The archetype values asset traceability, return cycles and response commitments because missing equipment complicates availability.",
+          "action": "Map actual logistics and investigate contract service performance.",
+          "details": [
+            "Device availability and return",
+            "Requires measurable logistics terms",
+            "Operational service review"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-3",
+          "persona": "Procurement director",
+          "setting": "Health system",
+          "theme": "Episode-value steward",
+          "state": "Economics-led",
+          "perspective": "The archetype evaluates product plus consumable and service cost; preferences depend on contract, setting and funding arrangements.",
+          "action": "Validate tender criteria and total episode cost with actual purchasers.",
+          "details": [
+            "Predictable total cost",
+            "Requires cost and SLA evidence",
+            "Joint commercial assessment"
+          ],
+          "synthetic": true
+        }
+      ],
+      "message-testing": [
+        {
+          "id": "message-testing-1",
+          "persona": "Wound specialist",
+          "setting": "Acute hospital",
+          "theme": "Therapy continuity proposition",
+          "state": "Needs proof",
+          "perspective": "'Seamless hospital-to-home therapy' can overstate the supplier's control over discharge and community handoffs.",
+          "action": "Test a defined support proposition with named service responsibilities and actual handoff measures.",
+          "details": [
+            "Defined transition support",
+            "Could imply no interruption",
+            "Documented service scope and outcomes"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-2",
+          "persona": "Community nurse",
+          "setting": "Community care",
+          "theme": "Accessible support",
+          "state": "Potentially clear",
+          "perspective": "A named contact and defined response window are useful only when they match local service coverage and escalation protocols.",
+          "action": "Verify local agreements and test whether the route is understood.",
+          "details": [
+            "Clear route to device support",
+            "Coverage varies by contract and setting",
+            "Service agreement and local directory"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-3",
+          "persona": "Procurement lead",
+          "setting": "Health system",
+          "theme": "Episode economics",
+          "state": "Needs qualification",
+          "perspective": "A statement about lower total cost may exclude device returns, training and community services or use a mismatched comparator.",
+          "action": "Compare like-for-like episode cost using validated assumptions and observed service utilization.",
+          "details": [
+            "Evaluate total episode costs",
+            "Unclear scope and comparator",
+            "Validated cost model"
+          ],
+          "synthetic": true
+        }
+      ],
+      "payer-access": [
+        {
+          "id": "payer-access-1",
+          "persona": "Payer medical reviewer",
+          "setting": "Health insurer",
+          "theme": "Wound-type eligibility",
+          "state": "Coverage evidence",
+          "perspective": "The hypothetical reviewer needs wound-specific clinical and documentation criteria, not a general assertion of NPWT benefit.",
+          "action": "Verify applicable coverage conditions and indication-specific comparative evidence.",
+          "details": [
+            "Covered wound pathway",
+            "Wound selection and documentation",
+            "Payer medical policy"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-2",
+          "persona": "Homecare reimbursement lead",
+          "setting": "Community provider",
+          "theme": "Device and supply payment",
+          "state": "Coding / payment",
+          "perspective": "Device rental, consumables and service responsibilities can have different payment rules by setting and market.",
+          "action": "Investigate actual reimbursement and contract rules and administrative failure points.",
+          "details": [
+            "Payment and fulfillment",
+            "Setting-specific billing and documentation",
+            "Reimbursement operations"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-3",
+          "persona": "Discharge service manager",
+          "setting": "Acute hospital",
+          "theme": "Community delivery capacity",
+          "state": "Delivery feasibility",
+          "perspective": "A funded device does not guarantee timely home support; community nursing and supplier coordination need a feasible handoff.",
+          "action": "Validate local capacity and named ownership using actual discharge cases.",
+          "details": [
+            "Local delivery readiness",
+            "Availability and clinical handoff",
+            "Hospital and community leadership"
+          ],
+          "synthetic": true
+        }
+      ],
+      "education-training": [
+        {
+          "id": "education-training-1",
+          "persona": "Tissue viability nurse",
+          "setting": "Acute hospital",
+          "theme": "Select and communicate therapy plan",
+          "state": "Learn",
+          "perspective": "Clinical staff need appropriate wound-selection and escalation education linked to authorized indications rather than promotional claims.",
+          "action": "Co-design clinician-reviewed case discussions and assess decision reasoning.",
+          "details": [
+            "Recognize appropriate use and escalation",
+            "Clinical case-based session",
+            "Case vignette"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-2",
+          "persona": "Community wound nurse",
+          "setting": "Community care",
+          "theme": "Support device transition",
+          "state": "Practice",
+          "perspective": "Community staff need supervised training for supported tasks, documentation and escalation based on local roles and approved IFU.",
+          "action": "Use representative training scenarios and assess understanding with authorized trainers.",
+          "details": [
+            "Understand handoff and supported tasks",
+            "Supervised practical session",
+            "Observed task and escalation scenario"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-3",
+          "persona": "Patient caregiver",
+          "setting": "Home",
+          "theme": "Understand home support plan",
+          "state": "Reinforce",
+          "perspective": "Caregivers prefer clear contact details and plain-language reminders to support the clinical plan without taking on unassigned responsibilities.",
+          "action": "Evaluate clinician-approved teach-back materials and access to support.",
+          "details": [
+            "Know who to contact and when",
+            "Plain-language reminder and teach-back",
+            "Follow-up comprehension check"
+          ],
+          "synthetic": true
+        }
+      ]
+    },
+    "Clinical laboratory services": {
+      "customer-effort": [
+        {
+          "id": "customer-effort-1",
+          "persona": "Practice nurse",
+          "setting": "Primary care",
+          "theme": "Resolve rejected specimen",
+          "state": "High effort",
+          "perspective": "The clinic may search several portals and repeat collection details to determine whether a new sample is needed.",
+          "action": "Map exception communication and test a single clear reason, next-step and contact route.",
+          "details": [
+            "Specimen exception",
+            "Repeated searches and unclear resolution",
+            "Client services"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-2",
+          "persona": "Lab operations manager",
+          "setting": "Hospital laboratory",
+          "theme": "Investigate pending result",
+          "state": "Moderate effort",
+          "perspective": "Separate systems and manual follow-up make it difficult to distinguish transport, processing and reporting status.",
+          "action": "Test a unified exception view against observed workflows and agreed escalation.",
+          "details": [
+            "Pending result follow-up",
+            "Multiple system checks",
+            "Lab operations"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "customer-effort-3",
+          "persona": "Ordering physician",
+          "setting": "Outpatient clinic",
+          "theme": "Find test ordering requirements",
+          "state": "Low effort",
+          "perspective": "A current catalog embedded in the ordering workflow can reduce calls and re-entry, if the displayed criteria are accurate.",
+          "action": "Observe actual ordering tasks and verify catalog completeness and version.",
+          "details": [
+            "Order preparation",
+            "Current information at point of use",
+            "Test information service"
+          ],
+          "synthetic": true
+        }
+      ],
+      "patient-preference": [
+        {
+          "id": "patient-preference-1",
+          "persona": "Patient undergoing routine testing",
+          "setting": "Outpatient collection center",
+          "theme": "Convenient sample collection",
+          "state": "Burden sensitive",
+          "perspective": "The patient values understandable preparation instructions and appointment predictability while recognizing some tests require specific conditions.",
+          "action": "Elicit collection burden and communication preferences; check clinician-approved instructions.",
+          "details": [
+            "Predictable visit",
+            "Accept necessary preparation if explained",
+            "Appropriate specimen requirements"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-2",
+          "persona": "Caregiver supporting older adult",
+          "setting": "Home",
+          "theme": "Result communication",
+          "state": "Confidence sensitive",
+          "perspective": "The caregiver wants to know how results will be shared and how to access appropriate clinical interpretation with consent.",
+          "action": "Explore accessibility and consent preferences alongside patient and clinician perspectives.",
+          "details": [
+            "Clear result pathway",
+            "Accept privacy safeguards",
+            "Authorized access and clinical interpretation"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "patient-preference-3",
+          "persona": "Patient considering self-pay test",
+          "setting": "Retail testing setting",
+          "theme": "Value and uncertainty",
+          "state": "Value sensitive",
+          "perspective": "The patient may want transparent price and understandable limitations before deciding whether testing is relevant.",
+          "action": "Elicit information preferences and discuss appropriate pathways with clinical reviewers.",
+          "details": [
+            "Informed testing decision",
+            "Accept cost with clear scope",
+            "No misleading clinical claim"
+          ],
+          "synthetic": true
+        }
+      ],
+      "needs-segmentation": [
+        {
+          "id": "needs-segmentation-1",
+          "persona": "Chief laboratory officer",
+          "setting": "Health system",
+          "theme": "Quality and stewardship leader",
+          "state": "Evidence-led",
+          "perspective": "This archetype values appropriateness, quality assurance and measurable clinical utility alongside network economics.",
+          "action": "Validate stewardship outcomes and governance needs using operational and clinical evidence.",
+          "details": [
+            "Appropriate testing and quality",
+            "Requires outcome and quality evidence",
+            "Executive evidence review"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-2",
+          "persona": "Lab operations director",
+          "setting": "Hospital laboratory",
+          "theme": "Exception-resolution optimizer",
+          "state": "Workflow-led",
+          "perspective": "The archetype prioritizes turnaround, pending work and staffing visibility over another disconnected dashboard.",
+          "action": "Map actual exception workflows and evaluate integration requirements.",
+          "details": [
+            "Operational visibility",
+            "Requires workflow and data validation",
+            "Workflow workshop"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "needs-segmentation-3",
+          "persona": "Physician network manager",
+          "setting": "Outpatient network",
+          "theme": "Service access steward",
+          "state": "Support-led",
+          "perspective": "The archetype values consistent collection, ordering, results and client support across practice locations.",
+          "action": "Validate differences by practice size, IT capability and service commitments.",
+          "details": [
+            "Consistent physician service",
+            "Seeks implementation and support",
+            "Account-level engagement"
+          ],
+          "synthetic": true
+        }
+      ],
+      "message-testing": [
+        {
+          "id": "message-testing-1",
+          "persona": "Lab medical director",
+          "setting": "Hospital laboratory",
+          "theme": "Stewardship analytics language",
+          "state": "Needs proof",
+          "perspective": "A statement about reducing unnecessary tests could imply proven clinical utility or savings without baseline, intervention and denominator.",
+          "action": "Test precise outcome language and validate an actual study design.",
+          "details": [
+            "Identify opportunities for stewardship review",
+            "Could imply proven reduction",
+            "Validated intervention and comparator"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-2",
+          "persona": "Practice manager",
+          "setting": "Outpatient clinic",
+          "theme": "Convenient ordering",
+          "state": "Needs qualification",
+          "perspective": "'Fully integrated' may overstate connectivity if specific EHR, order and result interfaces differ.",
+          "action": "Validate supported interfaces and test wording with practices using different systems.",
+          "details": [
+            "Supported order and result connectivity",
+            "Unclear EHR compatibility",
+            "Verified interface scope"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "message-testing-3",
+          "persona": "Health-system executive",
+          "setting": "Health system",
+          "theme": "Service performance",
+          "state": "Potentially clear",
+          "perspective": "A TAT promise is meaningful only with specimen type, percentile, exclusions and timeframe specified.",
+          "action": "Test a defined reporting metric and review local SLA evidence.",
+          "details": [
+            "Defined turnaround service metrics",
+            "Could imply universal turnaround",
+            "Documented scope and measured performance"
+          ],
+          "synthetic": true
+        }
+      ],
+      "payer-access": [
+        {
+          "id": "payer-access-1",
+          "persona": "Payer policy reviewer",
+          "setting": "Health insurer",
+          "theme": "Clinical utility of specialty testing",
+          "state": "Coverage evidence",
+          "perspective": "The hypothetical reviewer asks for an intended-use population, comparator and evidence of management impact, rather than menu breadth.",
+          "action": "Verify policy and indication-specific clinical evidence, including limitations.",
+          "details": [
+            "Specialty test coverage",
+            "Clinical utility and intended use",
+            "Payer medical policy"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-2",
+          "persona": "Lab revenue cycle lead",
+          "setting": "Reference laboratory",
+          "theme": "Code-level reimbursement",
+          "state": "Coding / payment",
+          "perspective": "A test code does not itself establish coverage or realized reimbursement; documentation and contracts remain relevant.",
+          "action": "Review code-level policies and actual denial and net-payment data.",
+          "details": [
+            "Billable test and payment",
+            "Coverage, documentation and contract",
+            "Revenue cycle"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "payer-access-3",
+          "persona": "Health-system laboratory executive",
+          "setting": "Health system",
+          "theme": "Outreach or analytics investment",
+          "state": "Delivery feasibility",
+          "perspective": "The decision-maker needs a local value case including IT integration, staffing, logistics and measurable workflow impact.",
+          "action": "Evaluate baseline operations and compare realistic in-house and partner models.",
+          "details": [
+            "Local funding decision",
+            "Integration and total operating cost",
+            "Lab leadership and finance"
+          ],
+          "synthetic": true
+        }
+      ],
+      "education-training": [
+        {
+          "id": "education-training-1",
+          "persona": "Ordering physician",
+          "setting": "Outpatient clinic",
+          "theme": "Choose and interpret tests appropriately",
+          "state": "Learn",
+          "perspective": "Physicians want concise clinical context and referral guidance rather than a menu inventory; education must respect intended use.",
+          "action": "Develop approved case-based learning and assess comprehension of limits.",
+          "details": [
+            "Recognize appropriate testing context",
+            "Clinical vignette session",
+            "Case-based knowledge check"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-2",
+          "persona": "Lab technician",
+          "setting": "Hospital laboratory",
+          "theme": "Resolve supported specimen exceptions",
+          "state": "Practice",
+          "perspective": "Staff need supervised practice with documented exception handling and communication to reduce inconsistent handoffs.",
+          "action": "Use approved workflow scenarios and assess the relevant tasks with trained supervisors.",
+          "details": [
+            "Manage exception workflow",
+            "Supervised scenario practice",
+            "Observed task and feedback"
+          ],
+          "synthetic": true
+        },
+        {
+          "id": "education-training-3",
+          "persona": "Practice coordinator",
+          "setting": "Outpatient clinic",
+          "theme": "Maintain collection and support knowledge",
+          "state": "Reinforce",
+          "perspective": "Staff need current, searchable guidance as test requirements and contact routes change, especially after onboarding.",
+          "action": "Build a versioned reference and check understanding with periodic refreshers.",
+          "details": [
+            "Locate correct current information",
+            "Searchable quick reference",
+            "Refresher scenario"
+          ],
+          "synthetic": true
+        }
+      ]
+    }
+  },
+  "methodSources": {
+    "ces": [
+      "Qualtrics — Customer Effort Score",
+      "https://www.qualtrics.com/articles/customer-experience/customer-effort-score/"
+    ],
+    "ppi": [
+      "FDA — patient preference information in medical device decisions",
+      "https://www.fda.gov/about-fda/division-patient-centered-development/patient-preference-information-ppi-medical-device-decision-making"
+    ],
+    "segmentation": [
+      "CDC — audience research and communication development",
+      "https://www.cdc.gov/ccindex/tool/appendix-a.html"
+    ],
+    "message": [
+      "CDC — testing messages and materials",
+      "https://www.cdc.gov/health-literacy/php/develop-materials/testing-messages-materials.html"
+    ],
+    "hta": [
+      "WHO — health technology assessment of medical devices, 2nd ed.",
+      "https://www.who.int/publications/i/item/9789240110878"
+    ],
+    "education": [
+      "AHRQ — teach-back approach",
+      "https://www.ahrq.gov/patient-safety/reports/engage/teachback.html"
+    ]
+  }
+};
+const p=window.HUB_PMR_STUDIES;p.version=2;p.definitions.push(...add.definitions);Object.entries(add.domainData).forEach(([d,v])=>Object.assign(p.domainData[d],v));Object.assign(p.methodSources,add.methodSources);})();
 window.PMR_SUBSEGMENTS.push(...window.HUB_PMR_STUDIES.definitions.map(d=>({id:d.id,icon:d.icon,title:d.title,overview:d.overview,questions:[d.question],deliverables:[d.visual,d.output]})));
