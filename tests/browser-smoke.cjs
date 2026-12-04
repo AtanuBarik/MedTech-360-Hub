@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
   page.on('pageerror',e=>errors.push('Domain '+i+': '+e.message));
   await page.route('**/*',route=>route.request().url().startsWith(url)?route.continue():route.abort());
   await page.goto(url,{waitUntil:'domcontentloaded'});
-  assert.ok(await page.locator('#loginScreen .auth-panel').isVisible());assert.ok(await page.locator('#loginScreen .auth-visual').isVisible());assert.equal(await page.locator('#loginScreen .journey-steps').count(),0);assert.ok(await page.locator('#loginScreen .sso-btn').isVisible());assert.equal(await page.locator('#loginScreen .primary-btn').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(0, 110, 112)');
+  assert.ok(await page.locator('#loginScreen .auth-panel').isVisible());assert.ok(await page.locator('#loginScreen .auth-visual').isVisible());assert.equal(await page.locator('#loginScreen .journey-steps').count(),0);assert.ok(await page.locator('#loginScreen .sso-btn').isVisible());assert.equal(await page.locator('#loginScreen .primary-btn').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(53, 121, 42)');
   await page.locator('#hubName').fill('Research User '+i);
   await page.locator('#email').fill('workspace@evalueserve.com');await page.locator('#password').fill('MedTech360');
   if(i===5)await page.locator('#loginScreen .sso-btn').click();else await page.locator('#loginScreen .primary-btn').click();
@@ -34,7 +34,7 @@ const server=http.createServer((req,res)=>{
   await page.locator('#domainScreen .onboarding-actions button').click();await page.locator('.access-role-grid .role-card button').nth(i%3).click();
   await page.locator('#appScreen').waitFor();await page.locator('.hub-context-card').waitFor();
   await page.waitForFunction(()=>document.querySelector('#sideUserName').textContent.includes('Research User'));
-  assert.equal(await page.locator('#sideUserName').innerText(),'Research User '+i);
+  assert.equal(await page.locator('#sideUserName').innerText(),'Research User '+i);await page.locator('.leadership-center').waitFor();assert.ok(await page.locator('.leadership-news').isVisible());assert.ok(await page.locator('.leadership-decision').isVisible());
   assert.ok((await page.locator('#medtechLastRefreshed').innerText()).includes('GMT'));
   assert.ok((await page.locator('#hubNextRefresh').innerText()).includes('Upcoming scheduled refresh'));
   assert.ok(!await page.locator('#hubOverall').isVisible());assert.ok(!await page.locator('#hubWiden').isVisible());
@@ -57,6 +57,8 @@ const server=http.createServer((req,res)=>{
   const routes=[['insights'],['control'],['projects'],['reports'],['methodology'],['industry'],['ci','company-profiles'],['ci','news-alerts'],['ci','product-portfolio'],['ci','ma-partnerships'],['ci','social-digital'],['ci','strategy-positioning'],['ci','conference-kol'],['pmr','voc'],['pmr','expert-interviews'],['pmr','quant-surveys'],['repository']];
   for(const [t,id] of routes){
    await page.evaluate(([t,id])=>navigate(t,id),[t,id]);await page.waitForFunction(()=>document.querySelector('#pageContent').innerText.trim().length>40);await page.waitForTimeout(80);
+   if(t==='insights'){await page.locator('.engine-layout').waitFor();assert.ok(await page.locator('.engine-source').count()>=4)}
+   if(id==='company-profiles'){await page.locator('#hubFilterDock .cp-filter-shell').waitFor();const layout=await page.evaluate(()=>{const f=document.querySelector('#hubFilterDock'),p=document.querySelector('#pageContent');p.scrollTop=350;return {filterBottom:f.getBoundingClientRect().bottom,contentTop:p.getBoundingClientRect().top,scrolled:p.scrollTop}});assert.ok(layout.filterBottom<=layout.contentTop+1&&layout.scrolled>0,JSON.stringify(layout))}
    if(t==='industry'){await page.locator('.exec-tab[data-tab=historical]').click();assert.equal(await page.locator('.hub-research-series').count(),2);await page.locator('.hub-historical').waitFor();}
    if((t==='ci'||t==='pmr')&&id){assert.equal(await page.locator('.hub-research-module[data-research-module="'+id+'"]').count(),1);await page.locator('.research-open').waitFor()}
    if(t==='reports')assert.ok(await page.locator('.research-output').isVisible());if(t==='projects')assert.ok(await page.locator('.research-agenda').isVisible());if(t==='methodology')assert.ok(await page.locator('.research-methodology').isVisible());
@@ -70,12 +72,12 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>document.querySelectorAll('.ci-product-table').length===1);
   const handle=page.locator('.ci-product-table .column-handle').first();await handle.waitFor({state:'visible'});const before=await page.locator('.ci-product-table col').first().evaluate(e=>parseInt(e.style.width));await handle.focus();await page.keyboard.press('ArrowRight');assert.ok((await page.locator('.ci-product-table col').first().evaluate(e=>parseInt(e.style.width)))>before);
   await page.locator('.research-open').click();await page.locator('#hubDetailDialog[open]').waitFor();await page.locator('#hubDetailDialog [data-source-layer]').click();await page.locator('#hubDetailDialog [data-deeper]').click();assert.ok((await page.locator('#hubDetailDialog h2').innerText()).includes('Evidence interpretation'));await page.locator('#hubDetailDialog [data-close]').click();
-  await page.evaluate(()=>navigate('industry'));await page.locator('.exec-tab[data-tab=historical]').click();await page.locator('.hub-research-series .chart-explore').first().click();assert.ok((await page.locator('#hubDetailDialog h2').innerText()).includes('Chart breakdown'));await page.locator('#hubDetailDialog [data-close]').click();
+  await page.evaluate(()=>navigate('industry'));await page.locator('.exec-tab[data-tab=historical]').click();await page.locator('.hub-research-series .chart-explore').first().click();assert.ok((await page.locator('#hubDetailDialog h2').innerText()).includes('Chart breakdown'));await page.locator('#hubDetailDialog [data-chart-point]').first().click();assert.ok((await page.locator('#hubDetailDialog h2').innerText()).includes('Selected observation'));await page.locator('#hubDetailDialog [data-point-evidence]').click();assert.ok((await page.locator('#hubDetailDialog h2').innerText()).includes('Evidence and validation'));await page.locator('#hubDetailDialog [data-close]').click();
   if(i===0){
-   await page.locator('#hubExportTiles').click();await page.locator('#hubDetailDialog [data-clear-all]').click();await page.locator('#hubDetailDialog input[name=exportTile]').first().check();
+   await page.locator('#hubExportTiles').click();await page.locator('#hubDetailDialog [data-clear-all]').click();assert.ok(await page.locator('#hubDetailDialog [data-export-kind="Chart / visual"]').count()>=2);await page.locator('#hubDetailDialog [data-export-kind="Chart / visual"] input[name=exportTile]').first().check();
    for(const format of ['xlsx','pptx','csv']){
     await page.locator('#hubExportFormat').selectOption(format);const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#hubDetailDialog [data-download]').click()]);const file=path.join(tmp,'selected.'+format);await download.saveAs(file);assert.ok(fs.statSync(file).size>100);
-    if(format!=='csv')execFileSync('python3',['-c','import zipfile,sys,xml.etree.ElementTree as E; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; assert "[Content_Types].xml" in z.namelist(); [E.fromstring(z.read(n)) for n in z.namelist() if n.endswith((".xml",".rels"))]',file],{stdio:'inherit'})
+    if(format==='csv')assert.ok(fs.readFileSync(file,'utf8').includes('Period / category'));if(format!=='csv')execFileSync('python3',['-c','import zipfile,sys,xml.etree.ElementTree as E; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; assert "[Content_Types].xml" in z.namelist(); [E.fromstring(z.read(n)) for n in z.namelist() if n.endswith((".xml",".rels"))]',file],{stdio:'inherit'})
    }
    await page.locator('#hubDetailDialog [data-close]').click()
   }
