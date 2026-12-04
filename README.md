@@ -25,3 +25,11 @@ The existing GitHub Pages workflow publishes main. Research data and UI assets a
 ## Public-source research supplement — 4 December 2026
 
 The additive data-public-research-20261204.js layer contains six domain reviews, 30 business-function decision lenses, 60 CI/PMR module analyses, 12 reported financial series (58 observations), six interim disclosures and 18 contextual facts. Eleven series span FY2021–25; one immunodiagnostics business series spans FY2023–25 where comparable earlier observations were not verified. The source-linked historical benchmark view, CSV export, evidence search, role lenses, proposed study designs and source register use the same data. Company financials are not industry market shares; no 2026 full-year value is inferred. Original inherited data files are retained; selected public sources were reviewed, not every legacy claim. Primary research proposals are not actual interviews or survey results.
+
+## Quest-inspired interaction update — 4 December 2026
+- Uses the green/lime/blue palette and Arial typeface from the Quest Intelligence 360 reference design.
+- Left-side onboarding steps, direct context editing, named-user loading sequence, overall scope selection during role setup only. Access is browser-side, not production authentication.
+- Responsive/aspect-oriented content widths, draggable table columns and sampled row handles; charts have size controls where data can be extracted, source-aware detail and nested panels. No artificial padding of missing information.
+- 36 clearly synthetic qualitative scenarios across six domains; 10 organizer-linked conference updates and milestone timelines. Synthetic PMR and social metrics are not real fieldwork or actual listening results.
+- Select visible tiles for browser Save as PDF, native editable XLSX/PPTX, or CSV. PPTX is a summary with editable text and simple bar graphics, not a pixel-perfect tile screenshot. PDF uses print preview; original evidence links and chart data are retained where available.
+- Weekly refresh is scheduled Monday 00:00 UTC through the existing MedTech 360 research task, expanded to cover the Hub. The timestamp in data-hub-refresh-meta.js must reflect actual material research updates, not a UI render or deployment.

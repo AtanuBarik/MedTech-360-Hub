@@ -65,14 +65,14 @@ function ciLineChart(points,labelKey,valueKey){
   const x=i=>pL+i*(W-pL-pR)/(points.length-1),y=v=>pT+(max-v)*(H-pT-pB)/(max-min||1);
   const coords=points.map((p,i)=>[x(i),y(Number(p[valueKey]))]);
   return '<div class="ci-line-chart"><svg viewBox="0 0 '+W+' '+H+'">'+
-    [0,1,2,3].map(i=>{const yy=pT+i*(H-pT-pB)/3;return '<line x1="'+pL+'" y1="'+yy+'" x2="'+(W-pR)+'" y2="'+yy+'" stroke="#edf4f7"/>'}).join('')+
-    '<polyline points="'+coords.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="#122c43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+
-    coords.map((pt,i)=>'<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="5" fill="#006e70" stroke="#fff" stroke-width="2"/><text x="'+pt[0]+'" y="'+(pt[1]-9)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#122c43">'+points[i][valueKey]+'</text><text x="'+pt[0]+'" y="'+(H-13)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#467f9e">'+esc(points[i][labelKey])+'</text>').join('')+
+    [0,1,2,3].map(i=>{const yy=pT+i*(H-pT-pB)/3;return '<line x1="'+pL+'" y1="'+yy+'" x2="'+(W-pR)+'" y2="'+yy+'" stroke="#edf2eb"/>'}).join('')+
+    '<polyline points="'+coords.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="#034c1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+
+    coords.map((pt,i)=>'<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="5" fill="#35792a" stroke="#fff" stroke-width="2"/><text x="'+pt[0]+'" y="'+(pt[1]-9)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#034c1f">'+points[i][valueKey]+'</text><text x="'+pt[0]+'" y="'+(H-13)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#024c6a">'+esc(points[i][labelKey])+'</text>').join('')+
     '</svg></div>';
 }
 function ciDonut(items){
   if(!items.length)return '<div class="ci-empty">No category data for this selection.</div>';
-  const total=items.reduce((s,x)=>s+x.value,0)||1,colors=["#122c43","#006e70","#467f9e","#179a91","#52677b","#87aebd","#718b9c","#c9dce5"];
+  const total=items.reduce((s,x)=>s+x.value,0)||1,colors=["#034c1f","#35792a","#024c6a","#c6d52f","#515b52","#9ab99a","#758d76","#c6d4c6"];
   let cur=0;const grad=items.map((x,i)=>{const a=cur;cur+=x.value/total*100;return colors[i%colors.length]+' '+a+'% '+cur+'%'}).join(",");
   return '<div class="ci-donut-wrap"><div class="ci-donut" style="background:conic-gradient('+grad+')"><div><b>'+total+'</b><span>Total signals</span></div></div><div class="ci-donut-legend">'+items.map((x,i)=>'<div><i style="background:'+colors[i%colors.length]+'"></i><span>'+esc(x.label)+'</span><b>'+x.value+'</b></div>').join('')+'</div></div>';
 }
@@ -305,8 +305,8 @@ function ciStrategyScore2(p,key){
 function ciPositionMatrix(profiles){
   const W=650,H=360,p=48;
   const points=profiles.map(x=>({p:x,x:ciStrategyScore2(x,"digital"),y:ciStrategyScore2(x,"rd")}));
-  return '<div class="ci-position-map"><svg viewBox="0 0 '+W+' '+H+'"><line x1="'+p+'" y1="'+(H/2)+'" x2="'+(W-p)+'" y2="'+(H/2)+'" stroke="#d8e2ea"/><line x1="'+(W/2)+'" y1="'+p+'" x2="'+(W/2)+'" y2="'+(H-p)+'" stroke="#d8e2ea"/><text x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="13" fill="#467f9e">Digital / connected strategy →</text><text x="15" y="'+(H/2)+'" transform="rotate(-90 15 '+(H/2)+')" text-anchor="middle" font-size="13" fill="#467f9e">Innovation / R&D →</text>'+
-    points.map(o=>{const xx=p+(o.x-50)/50*(W-2*p),yy=H-p-(o.y-50)/50*(H-2*p);return '<g><circle cx="'+xx+'" cy="'+yy+'" r="13" fill="#006e70" fill-opacity=".16" stroke="#006e70" stroke-width="2"/><circle cx="'+xx+'" cy="'+yy+'" r="5" fill="#006e70"/><text x="'+xx+'" y="'+(yy-18)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#122c43">'+esc(o.p.name)+'</text></g>'}).join('')+'</svg><p class="ci-chart-note">Directional analyst map derived from loaded strategy evidence; not an external ranking.</p></div>';
+  return '<div class="ci-position-map"><svg viewBox="0 0 '+W+' '+H+'"><line x1="'+p+'" y1="'+(H/2)+'" x2="'+(W-p)+'" y2="'+(H/2)+'" stroke="#d7ddd7"/><line x1="'+(W/2)+'" y1="'+p+'" x2="'+(W/2)+'" y2="'+(H-p)+'" stroke="#d7ddd7"/><text x="'+(W/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="13" fill="#024c6a">Digital / connected strategy →</text><text x="15" y="'+(H/2)+'" transform="rotate(-90 15 '+(H/2)+')" text-anchor="middle" font-size="13" fill="#024c6a">Innovation / R&D →</text>'+
+    points.map(o=>{const xx=p+(o.x-50)/50*(W-2*p),yy=H-p-(o.y-50)/50*(H-2*p);return '<g><circle cx="'+xx+'" cy="'+yy+'" r="13" fill="#35792a" fill-opacity=".16" stroke="#35792a" stroke-width="2"/><circle cx="'+xx+'" cy="'+yy+'" r="5" fill="#35792a"/><text x="'+xx+'" y="'+(yy-18)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#034c1f">'+esc(o.p.name)+'</text></g>'}).join('')+'</svg><p class="ci-chart-note">Directional analyst map derived from loaded strategy evidence; not an external ranking.</p></div>';
 }
 function renderStrategyPositioningPage(){
   const s=ciIntelState["strategy-positioning"],profiles=ciProfiles(),names=ciNames(),regions=ciUnique(profiles.flatMap(p=>p.regions||[])),lensMap={"All strategic lenses":null,"Business":"business","Product":"product","Channel":"channel","Geographic":"geographic","Digital":"digital","R&D":"rd","Expansion":"expansion"};

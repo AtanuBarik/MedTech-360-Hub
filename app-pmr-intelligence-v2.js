@@ -70,21 +70,21 @@ function pmrReadinessFriction(rows){
   const x=v=>L+(v/100)*plotW,y=v=>H-B-(v/100)*plotH;
   const ticks=[0,25,50,75,100];
   return '<div class="pmr-rf-wrap"><div class="pmr-rf-map"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Readiness by implementation friction">'+
-    '<rect x="'+L+'" y="'+T+'" width="'+(plotW/2)+'" height="'+(plotH/2)+'" rx="8" fill="#f7fafc"/>'+
-    '<rect x="'+(L+plotW/2)+'" y="'+T+'" width="'+(plotW/2)+'" height="'+(plotH/2)+'" rx="8" fill="#f7fafc"/>'+
+    '<rect x="'+L+'" y="'+T+'" width="'+(plotW/2)+'" height="'+(plotH/2)+'" rx="8" fill="#f7f9f6"/>'+
+    '<rect x="'+(L+plotW/2)+'" y="'+T+'" width="'+(plotW/2)+'" height="'+(plotH/2)+'" rx="8" fill="#f7f9f6"/>'+
     '<rect x="'+L+'" y="'+(T+plotH/2)+'" width="'+(plotW/2)+'" height="'+(plotH/2)+'" rx="8" fill="#fafafa"/>'+
     '<rect x="'+(L+plotW/2)+'" y="'+(T+plotH/2)+'" width="'+(plotW/2)+'" height="'+(plotH/2)+'" rx="8" fill="#f5fbf7"/>'+
-    ticks.map(t=>'<line x1="'+x(t)+'" y1="'+T+'" x2="'+x(t)+'" y2="'+(H-B)+'" stroke="#edf4f7" stroke-width="1"/><text x="'+x(t)+'" y="'+(H-B+19)+'" text-anchor="middle" font-size="13" fill="#467f9e">'+t+'</text>').join('')+
-    ticks.map(t=>'<line x1="'+L+'" y1="'+y(t)+'" x2="'+(W-R)+'" y2="'+y(t)+'" stroke="#edf4f7" stroke-width="1"/><text x="'+(L-12)+'" y="'+(y(t)+4)+'" text-anchor="end" font-size="13" fill="#467f9e">'+t+'</text>').join('')+
-    '<line x1="'+(L+plotW/2)+'" y1="'+T+'" x2="'+(L+plotW/2)+'" y2="'+(H-B)+'" stroke="#b8cdd6" stroke-width="1.4"/>'+
-    '<line x1="'+L+'" y1="'+(T+plotH/2)+'" x2="'+(W-R)+'" y2="'+(T+plotH/2)+'" stroke="#b8cdd6" stroke-width="1.4"/>'+
-    '<text x="'+(L+plotW*.25)+'" y="'+(T+20)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#467f9e">High friction / lower readiness</text>'+
+    ticks.map(t=>'<line x1="'+x(t)+'" y1="'+T+'" x2="'+x(t)+'" y2="'+(H-B)+'" stroke="#edf2eb" stroke-width="1"/><text x="'+x(t)+'" y="'+(H-B+19)+'" text-anchor="middle" font-size="13" fill="#024c6a">'+t+'</text>').join('')+
+    ticks.map(t=>'<line x1="'+L+'" y1="'+y(t)+'" x2="'+(W-R)+'" y2="'+y(t)+'" stroke="#edf2eb" stroke-width="1"/><text x="'+(L-12)+'" y="'+(y(t)+4)+'" text-anchor="end" font-size="13" fill="#024c6a">'+t+'</text>').join('')+
+    '<line x1="'+(L+plotW/2)+'" y1="'+T+'" x2="'+(L+plotW/2)+'" y2="'+(H-B)+'" stroke="#c2d4c3" stroke-width="1.4"/>'+
+    '<line x1="'+L+'" y1="'+(T+plotH/2)+'" x2="'+(W-R)+'" y2="'+(T+plotH/2)+'" stroke="#c2d4c3" stroke-width="1.4"/>'+
+    '<text x="'+(L+plotW*.25)+'" y="'+(T+20)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#024c6a">High friction / lower readiness</text>'+
     '<text x="'+(L+plotW*.75)+'" y="'+(T+20)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#9c305a">High friction / ready</text>'+
-    '<text x="'+(L+plotW*.25)+'" y="'+(H-B-12)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#467f9e">Low friction / lower readiness</text>'+
+    '<text x="'+(L+plotW*.25)+'" y="'+(H-B-12)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#024c6a">Low friction / lower readiness</text>'+
     '<text x="'+(L+plotW*.75)+'" y="'+(H-B-12)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#27724c">Low friction / ready</text>'+
-    rows.map((r,i)=>'<g><title>'+esc(r.persona)+' — Readiness '+r.ready+'%, friction '+r.friction+'%</title><circle cx="'+x(r.ready)+'" cy="'+y(r.friction)+'" r="15" fill="#fff" stroke="#006e70" stroke-width="3"/><circle cx="'+x(r.ready)+'" cy="'+y(r.friction)+'" r="11" fill="#006e70"/><text x="'+x(r.ready)+'" y="'+(y(r.friction)+4)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">'+(i+1)+'</text></g>').join('')+
-    '<text x="'+(L+plotW/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="13" font-weight="750" fill="#467f9e">Readiness →</text>'+
-    '<text x="16" y="'+(T+plotH/2)+'" transform="rotate(-90 16 '+(T+plotH/2)+')" text-anchor="middle" font-size="13" font-weight="750" fill="#467f9e">Implementation friction →</text>'+
+    rows.map((r,i)=>'<g><title>'+esc(r.persona)+' — Readiness '+r.ready+'%, friction '+r.friction+'%</title><circle cx="'+x(r.ready)+'" cy="'+y(r.friction)+'" r="15" fill="#fff" stroke="#35792a" stroke-width="3"/><circle cx="'+x(r.ready)+'" cy="'+y(r.friction)+'" r="11" fill="#35792a"/><text x="'+x(r.ready)+'" y="'+(y(r.friction)+4)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">'+(i+1)+'</text></g>').join('')+
+    '<text x="'+(L+plotW/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="13" font-weight="750" fill="#024c6a">Readiness →</text>'+
+    '<text x="16" y="'+(T+plotH/2)+'" transform="rotate(-90 16 '+(T+plotH/2)+')" text-anchor="middle" font-size="13" font-weight="750" fill="#024c6a">Implementation friction →</text>'+
     '</svg></div><div class="pmr-rf-legend">'+rows.map((r,i)=>'<article><span>'+(i+1)+'</span><div><strong>'+esc(r.persona)+'</strong><small>Readiness '+r.ready+'% · Friction '+r.friction+'%</small></div></article>').join('')+'</div></div>';
 }
 function pmrThemeTable(themes){

@@ -34,7 +34,7 @@ renderIndustryOverview=function(){
  const panels=p.querySelectorAll(".exec-tab-panel");if(panels.length)panels[panels.length-1].insertAdjacentHTML("afterend",historyPanel());
  else tabs.insertAdjacentHTML("afterend",historyPanel());
  // Make verified history immediately discoverable; preserve the other industry tabs.
- activeExecutiveTab="historical";p.querySelectorAll(".exec-tab,.exec-tab-panel").forEach(v=>v.classList.toggle("active",v.dataset.tab==="historical"));
+ const active=activeExecutiveTab||"overview";p.querySelectorAll(".exec-tab,.exec-tab-panel").forEach(v=>v.classList.toggle("active",v.dataset.tab===active));
 };
 function modulePanel(id){
  const x=d(),m=x?.modules[id];if(!m)return "";
@@ -57,7 +57,7 @@ window.hubResearchEvidence=function(){
  const x=d();if(!x)return [];
  const out=[x.interim,...x.facts].map(f=>({title:f.title,detail:f.value+" — "+f.detail,date:f.date,url:f.url,source:f.kind,company:x.company,layer:"Public sources"}));
  x.history.forEach(s=>s.values.forEach(v=>out.push({title:s.title+" — FY"+v.year,detail:num(v.value)+" "+s.unit+". "+s.scope,date:"FY"+v.year,url:v.url,company:x.company,source:"Reported annual financial disclosure",layer:"Public sources"})));
- Object.entries(x.modules).forEach(([id,m])=>{if(!window.hubIsOverall?.()&&typeof window.hubRouteAllowed==="function"&&!window.hubRouteAllowed(id))return;out.push({title:names[id]+": "+m.insight,detail:m.analysis+" Next: "+m.next,date:pack.checkedDate,url:m.source,source:"Analyst synthesis / proposed research",layer:"Analyst synthesis"})});
+ Object.entries(x.modules).forEach(([id,m])=>{if(!window.hubIsOverall?.()&&typeof window.hubScopeAllows==="function"&&!window.hubScopeAllows(["voc","expert-interviews","quant-surveys"].includes(id)?"pmr":"ci",id))return;out.push({title:names[id]+": "+m.insight,detail:m.analysis+" Next: "+m.next,date:pack.checkedDate,url:m.source,source:"Analyst synthesis / proposed research",layer:"Analyst synthesis"})});
  return out;
 };
 window.hubResearchProjectAgenda=function(){

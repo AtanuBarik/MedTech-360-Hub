@@ -73,10 +73,10 @@ function executiveGrowthChart(rows){
   const poly=pts.map(p=>p.join(',')).join(' ');
   const area='M '+pts[0][0]+' '+(H-pB)+' L '+pts.map(p=>p.join(' ')).join(' L ')+' L '+pts[pts.length-1][0]+' '+(H-pB)+' Z';
   return '<div class="exec-chart-wrap"><svg class="exec-growth-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Illustrative year-on-year market growth">'+
-    '<defs><linearGradient id="execArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#006e70" stop-opacity=".22"/><stop offset="100%" stop-color="#006e70" stop-opacity=".02"/></linearGradient></defs>'+
-    [0,1,2,3].map(i=>{const yy=pT+i*(H-pT-pB)/3;const val=(max-i*(max-min)/3).toFixed(1);return '<line x1="'+pL+'" y1="'+yy+'" x2="'+(W-pR)+'" y2="'+yy+'" stroke="#edf4f7"/><text x="'+(pL-11)+'" y="'+(yy+4)+'" text-anchor="end" font-size="13" fill="#527e96">$'+val+'B</text>'}).join('')+
-    '<path d="'+area+'" fill="url(#execArea)"/><polyline points="'+poly+'" fill="none" stroke="#122c43" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'+
-    pts.map((pt,i)=>'<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="5.5" fill="#006e70" stroke="#fff" stroke-width="3"/><text x="'+pt[0]+'" y="'+(pt[1]-13)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#122c43">$'+rows[i].size.toFixed(1)+'B</text><text x="'+pt[0]+'" y="'+(H-30)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#467f9e">'+rows[i].year+'</text><text x="'+pt[0]+'" y="'+(H-11)+'" text-anchor="middle" font-size="13" fill="#527e96">'+(rows[i].growth==null?'Base':rows[i].growth.toFixed(1)+'% YoY')+'</text>').join('')+
+    '<defs><linearGradient id="execArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#35792a" stop-opacity=".22"/><stop offset="100%" stop-color="#35792a" stop-opacity=".02"/></linearGradient></defs>'+
+    [0,1,2,3].map(i=>{const yy=pT+i*(H-pT-pB)/3;const val=(max-i*(max-min)/3).toFixed(1);return '<line x1="'+pL+'" y1="'+yy+'" x2="'+(W-pR)+'" y2="'+yy+'" stroke="#edf2eb"/><text x="'+(pL-11)+'" y="'+(yy+4)+'" text-anchor="end" font-size="13" fill="#35792a">$'+val+'B</text>'}).join('')+
+    '<path d="'+area+'" fill="url(#execArea)"/><polyline points="'+poly+'" fill="none" stroke="#034c1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'+
+    pts.map((pt,i)=>'<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="5.5" fill="#35792a" stroke="#fff" stroke-width="3"/><text x="'+pt[0]+'" y="'+(pt[1]-13)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#034c1f">$'+rows[i].size.toFixed(1)+'B</text><text x="'+pt[0]+'" y="'+(H-30)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#024c6a">'+rows[i].year+'</text><text x="'+pt[0]+'" y="'+(H-11)+'" text-anchor="middle" font-size="13" fill="#35792a">'+(rows[i].growth==null?'Base':rows[i].growth.toFixed(1)+'% YoY')+'</text>').join('')+
     '</svg></div>';
 }
 
@@ -99,7 +99,7 @@ function executiveRegionalMap(regions){
 }
 
 function executiveDonut(items){
-  const colors=['#122c43','#006e70','#467f9e','#179a91','#245c67','#87aebd','#718b9c','#c9dce5'];
+  const colors=['#034c1f','#35792a','#024c6a','#c6d52f','#35792a','#9ab99a','#758d76','#c6d4c6'];
   let a=0;
   const grad=items.map((it,i)=>{const s=a;a+=it.share;return colors[i%colors.length]+' '+s+'% '+a+'%'}).join(',');
   return '<div class="exec-donut-layout"><div class="exec-donut" style="background:conic-gradient('+grad+')"><div><b>100%</b><span>Illustrative segment split</span></div></div><div class="exec-legend">'+items.map((it,i)=>'<div><i style="background:'+colors[i%colors.length]+'"></i><span><strong>'+esc(it.name)+'</strong><small><b>'+it.share+'%</b> · '+esc(it.detail)+'</small></span></div>').join('')+'</div></div>';
@@ -165,7 +165,7 @@ function renderIndustryOverview(){
   const top2Share=players.slice().sort((a,b)=>b.share-a.share).slice(0,2).reduce((s,p)=>s+p.share,0);
 
   $('pageContent').innerHTML=
-    '<section class="hero executive-hero"><div class="hero-grid"><div><div class="kicker" style="color:#a4e4de">Industry Overview • '+esc(currentDomain)+'</div><h1>Industry intelligence overview</h1><p>'+esc(ex.overview)+'</p></div>'+
+    '<section class="hero executive-hero"><div class="hero-grid"><div><div class="kicker" style="color:#dce9af">Industry Overview • '+esc(currentDomain)+'</div><h1>Industry intelligence overview</h1><p>'+esc(ex.overview)+'</p></div>'+
     '<div class="hero-stats"><div class="hero-stat"><b>'+totalGrowth+'%</b><span>Illustrative 2022–28 market expansion</span></div><div class="hero-stat"><b>'+latestGrowth.toFixed(1)+'%</b><span>2028 YoY model growth</span></div><div class="hero-stat"><b>'+esc(topRegion.name)+'</b><span>Highest opportunity index</span></div><div class="hero-stat"><b>'+top2Share+'%</b><span>Top-2 placeholder share</span></div></div></div></section>'+
     executiveTabs()+
 
